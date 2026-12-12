@@ -497,11 +497,13 @@ h2{font-size:30px;font-weight:800;font-style:italic;margin-bottom:10px}
     <label class="sl" for="set-name">Dein Name, erscheint beim Teilen</label>
     <input id="set-name" class="sin" type="text" maxlength="24" autocomplete="nickname" placeholder="Dein Name">
     <h4 class="sh4">Spielstand</h4>
-    <p>Alles wird nur in diesem Browser gespeichert. Mit dem Sicherungscode nimmst du deinen Stand auf ein anderes Gerät mit.</p>
-    <div class="row"><button class="btn red" id="bk-copy" type="button">Sicherungscode kopieren</button></div>
-    <label class="sl" for="bk-in">Sicherungscode von einem anderen Gerät</label>
-    <textarea id="bk-in" class="sin" rows="3" placeholder="Code hier einfügen"></textarea>
-    <div class="row"><button class="btn dark" id="bk-load" type="button">Spielstand laden</button></div>
+    <p>Alles wird nur in diesem Browser gespeichert. So nimmst du deinen Stand auf ein anderes Gerät oder in die App mit.</p>
+    <p class="sl">1. Auf dem alten Gerät</p>
+    <div class="row" style="margin-top:0"><button class="btn red" id="bk-copy" type="button">Code kopieren</button><button class="btn dark" id="bk-file" type="button">Als Datei sichern</button></div>
+    <p class="sl">2. Auf dem neuen Gerät</p>
+    <textarea id="bk-in" class="sin" rows="3" placeholder="Code hier einfügen" aria-label="Sicherungscode"></textarea>
+    <div class="row"><button class="btn red" id="bk-load" type="button">Code laden</button><label class="btn dark" for="bk-up" tabindex="0" role="button">Datei laden</label><input type="file" id="bk-up" accept=".txt,text/plain" hidden></div>
+    <p class="bkmsg" id="bk-msg" role="status" aria-live="polite"></p>
     <div class="row" style="margin-top:26px"><button class="btn dark" id="reset" type="button">Alles zurücksetzen</button><button class="btn red" id="setx" type="button">Fertig</button></div>
   </div>
 </div>
@@ -516,6 +518,11 @@ h2{font-size:30px;font-weight:800;font-style:italic;margin-bottom:10px}
 .sin{width:100%;min-height:46px;font:600 16px 'Bingo Text',sans-serif;color:var(--cink);background:#fffaf0;border:2px solid #c9bd9f;border-radius:10px;padding:10px 12px;resize:vertical}
 .sin:focus{border-color:var(--red);outline:none}
 #bk-in{font:400 14px/1.4 ui-monospace,monospace}
+label.btn{display:inline-flex;align-items:center;cursor:pointer}
+.bkmsg{margin:10px 0 0!important;font-weight:600;font-size:15px!important}
+.bkmsg:empty{display:none}
+.bkmsg.ok{color:#1f6b3b}
+.bkmsg.err{color:#b3261e}
 </style>
 <div class="ov" id="shr" hidden>
   <div class="sh long" role="dialog" aria-modal="true" aria-labelledby="shr-h">
@@ -1367,7 +1374,7 @@ $('help').addEventListener('click',e=>{if(e.target===$('help'))close()});
 
 /* ---------- Einstellungen ---------- */
 const drawSet=()=>{for(const g of $('set').querySelectorAll('.opt'))for(const b of g.children){const on=ST[g.dataset.k]===b.dataset.v;b.classList.toggle('sel',on);b.setAttribute('aria-pressed',String(on))}};
-const openSet=from=>{last=from;drawSet();$('set-name').value=W.name||'';$('set').hidden=false;$('set').querySelector('.sh').scrollTop=0;$('setx').focus({preventScroll:true})};
+const openSet=from=>{last=from;drawSet();bkMsg('',true);$('set-name').value=W.name||'';$('set').hidden=false;$('set').querySelector('.sh').scrollTop=0;$('setx').focus({preventScroll:true})};
 $('sbtn').addEventListener('click',e=>openSet(e.currentTarget));
 $('setx').addEventListener('click',close);
 $('set').addEventListener('click',e=>{
@@ -1376,19 +1383,41 @@ $('set').addEventListener('click',e=>{
   ST[b.closest('.opt').dataset.k]=b.dataset.v;sv(KS,ST);applySet();drawSet();
 });
 const freshAll=()=>{locate();sel=cur;$('name').value=W.name||'';$('album').innerHTML='';$('plan').innerHTML='';tSt=null;checkTasks(true);renderTab(tab,true)};
+const mkCode=()=>'DWB1:'+btoa(unescape(encodeURIComponent(JSON.stringify({wm:W,day:D,match:X}))));
+const bkMsg=(t,ok)=>{const m=$('bk-msg');m.textContent=t;m.className='bkmsg '+(ok?'ok':'err')};
+const BKERR={leer:'Füg zuerst einen Code ein oder tipp auf „Datei laden“.',kaputt:'Der Code ist unvollständig. Kopier ihn noch mal komplett oder nimm „Als Datei sichern“.',fremd:'Das ist kein Sicherungscode von diesem Bingo.'};
+const parseCode=t=>{
+  const s=String(t||''),i=s.indexOf('DWB1:'),b=(i>=0?s.slice(i+5):s).replace(/[^A-Za-z0-9+/=]/g,'');
+  if(!b)return{err:'leer'};
+  let d;try{d=JSON.parse(decodeURIComponent(escape(atob(b))))}catch(e){return{err:'kaputt'}}
+  if(!d||!okW(d.wm)||!okD(d.day)||!okX(d.match))return{err:'fremd'};
+  return{d};
+};
+const loadState=(d,from)=>ask('Spielstand laden?','Dein jetziger Stand auf diesem Gerät wird durch die Sicherung ersetzt.','Ja, laden',()=>{
+  W=d.wm;D=d.day;X=d.match;if(!X.win||typeof X.win!=='object')X.win={};if(!X.alb||typeof X.alb!=='object')X.alb={};
+  sv(KW,W);sv(KD,D);sv(KM,X);$('bk-in').value='';bkMsg('',true);freshAll();toast('Spielstand geladen.',true);
+},from);
 $('bk-copy').addEventListener('click',async()=>{
-  const code='DWB1:'+btoa(unescape(encodeURIComponent(JSON.stringify({wm:W,day:D,match:X}))));
-  try{await navigator.clipboard.writeText(code);toast('Sicherungscode kopiert. Auf dem anderen Gerät hier einfügen.',true)}
-  catch(err){$('bk-in').value=code;$('bk-in').focus();$('bk-in').select();toast('Kopieren ging nicht. Der Code steht jetzt im Feld darunter.',true)}
+  const code=mkCode();
+  try{await navigator.clipboard.writeText(code);bkMsg('Code kopiert. Jetzt auf dem anderen Gerät hier einfügen und „Code laden“ tippen.',true)}
+  catch(err){$('bk-in').value=code;$('bk-in').focus();$('bk-in').select();bkMsg('Kopieren ging hier nicht automatisch. Der Code steht oben im Feld: alles markieren und kopieren. Oder nimm „Als Datei sichern“.',false)}
 });
-$('bk-load').addEventListener('click',e=>{
-  let d=null;
-  try{d=JSON.parse(decodeURIComponent(escape(atob($('bk-in').value.trim().replace(/^DWB1:/,'')))))}catch(err){}
-  if(!d||!okW(d.wm)||!okD(d.day)||!okX(d.match)){toast('Der Code passt nicht. Kopier ihn noch mal ganz.',true);return}
-  ask('Spielstand laden?','Dein jetziger Stand auf diesem Gerät wird durch den Code ersetzt.','Ja, laden',()=>{
-    W=d.wm;D=d.day;X=d.match;if(!X.win||typeof X.win!=='object')X.win={};if(!X.alb||typeof X.alb!=='object')X.alb={};
-    sv(KW,W);sv(KD,D);sv(KM,X);$('bk-in').value='';freshAll();toast('Spielstand geladen.',true);
-  },e.currentTarget);
+$('bk-file').addEventListener('click',async()=>{
+  const code=mkCode(),name='darts-bingo-sicherung.txt';
+  if(dlNS){try{await dlNS.save({filename:name,data:code});bkMsg('Sicherung gespeichert.',true)}catch(e){if(e&&e.code==='declined')return;bkMsg('Als Datei geht es hier nicht. Nimm „Code kopieren“.',false)}return}
+  if(inClaude){bkMsg('Als Datei geht es in dieser Ansicht nicht. Nimm „Code kopieren“.',false);return}
+  const blob=new Blob([code],{type:'text/plain'});
+  try{const f=new File([blob],name,{type:'text/plain'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});bkMsg('Fertig. Am besten in der Dateien-App sichern.',true);return}}catch(e){if(e&&e.name==='AbortError')return}
+  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);
+  bkMsg('Sicherung als Datei gespeichert.',true);
+});
+$('bk-load').addEventListener('click',e=>{const r=parseCode($('bk-in').value);if(r.err){bkMsg(BKERR[r.err],false);return}loadState(r.d,e.currentTarget)});
+$('bk-up').addEventListener('change',e=>{
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  const rd=new FileReader();
+  rd.onload=()=>{e.target.value='';const r=parseCode(rd.result);if(r.err){bkMsg(BKERR[r.err==='leer'?'kaputt':r.err],false);return}loadState(r.d,$('bk-load'))};
+  rd.onerror=()=>bkMsg('Die Datei ließ sich nicht lesen.',false);
+  rd.readAsText(f);
 });
 $('reset').addEventListener('click',e=>{
   ask('Alles zurücksetzen?','Alle Karten, Haken, Tipps, Sterne und dein Album auf diesem Gerät werden gelöscht. Das lässt sich nicht rückgängig machen.','Ja, alles löschen',()=>{
