@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Darts-WM Bingo</title>
-<meta name="claude:search" content="Ein Bingo-Spiel zur Darts-Weltmeisterschaft im Alexandra Palace mit einer Startseite und vier Bereichen in einer Leiste unten: eine Karte für die ganze WM, eine neue Karte für jeden Spieltag und eine schnelle 4 mal 4 Karte für jedes einzelne Match. Im Match-Modus zeigt ein Spielplan der ersten beiden Runden die nächsten Paarungen, ein Tipp startet die Karte, und ein Sammelalbum füllt sich mit allen 128 Spielern als normale, Gold- oder Diamant-Karten. In den Einstellungen lassen sich Hell- und Dunkelmodus, Akzentfarbe und Schriftgröße wählen. Karten lassen sich als Bild teilen. Man tippt Felder wie Neun-Darter, 170er Checkout, Bust oder Kostüm im Publikum an, hakt sie ab und sammelt Bingos. Dunkles Design in Dartboard-Farben Rot, Grün, Schwarz und Creme. Auch bekannt als Darts-Bingo, WM-Bingo oder Ally-Pally-Bingo.">
+<meta name="claude:search" content="Ein Bingo-Spiel zur Darts-Weltmeisterschaft im Alexandra Palace mit einer Startseite und vier Bereichen in einer Leiste unten: eine Karte für die ganze WM, eine neue Karte für jeden Spieltag und eine schnelle 4 mal 4 Karte für jedes einzelne Match. Im Match-Modus zeigt ein Spielplan der ersten beiden Runden die nächsten Paarungen, ein Tipp startet die Karte, und ein Sammelalbum füllt sich mit allen 128 Spielern als normale, Gold- oder Diamant-Karten. In den Einstellungen lassen sich Hell- und Dunkelmodus, Akzentfarbe und Schriftgröße wählen. Karten lassen sich als Bild teilen, Spieltag- und Match-Karten enthalten auch Spaßfelder zur Hallenstimmung. Man tippt Felder wie Neun-Darter, 170er Checkout, Bust oder Kostüm im Publikum an, hakt sie ab und sammelt Bingos. Dunkles Design in Dartboard-Farben Rot, Grün, Schwarz und Creme. Auch bekannt als Darts-Bingo, WM-Bingo oder Ally-Pally-Bingo.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -469,6 +469,8 @@ h2{font-size:30px;font-weight:800;font-style:italic;margin-bottom:10px}
     <p>Eine kleine 4 × 4-Karte pro Match. Wähl das Match im Spielplan, tipp vor dem ersten Haken den Sieger und trag nach dem Match ein, wer gewonnen hat.</p>
     <h4 id="help-album">Album</h4>
     <p>Hakst du in einem Match mindestens ein Feld ab, kommen beide Spieler ins Album. Mit Bingo wird ihre Karte Gold, mit Blackout Diamant. Für einen richtig getippten Sieger gibt es einen grünen Haken. Tipp auf eine Karte für den Steckbrief.</p>
+    <h4>Spaßfelder</h4>
+    <p>Im Spieltag- und Match-Bingo gibt es auch Felder rund um die Stimmung in der Halle, etwa Bierbecher-Schlange oder La Ola. In den Einstellungen kannst du sie für neue Karten abschalten.</p>
     <h4>Zeichen auf den Karten</h4>
     <p>Punkte oben links zeigen, wie schwer ein Feld ist: einer leicht, zwei mittel, drei schwer. Rot heißt passiert, grün gehört zu einer fertigen Bingo-Reihe.</p>
     <div class="row"><button class="btn dark" id="hx" type="button">Alles klar</button></div>
@@ -491,6 +493,8 @@ h2{font-size:30px;font-weight:800;font-style:italic;margin-bottom:10px}
     <div class="opt" data-k="toast"><button type="button" data-v="1">An</button><button type="button" data-v="0">Aus</button></div>
     <p class="sl">Animationen</p>
     <div class="opt" data-k="anim"><button type="button" data-v="1">An</button><button type="button" data-v="0">Aus</button></div>
+    <p class="sl">Spaßfelder im Spieltag- und Match-Bingo (für neue Karten)</p>
+    <div class="opt" data-k="fun"><button type="button" data-v="1">An</button><button type="button" data-v="0">Aus</button></div>
     <p class="sl">Beim Öffnen starten mit</p>
     <div class="opt" data-k="start"><button type="button" data-v="home">Heute</button><button type="button" data-v="wm">Ganze WM</button><button type="button" data-v="day">Spieltag</button><button type="button" data-v="match">Match</button><button type="button" data-v="album">Album</button></div>
     <h4 class="sh4">Profil</h4>
@@ -571,7 +575,7 @@ const sv=(k,o)=>{try{localStorage.setItem(k,JSON.stringify(o))}catch(e){}};
 const fmt=t=>{const d=new Date(t);return d.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'numeric'})+' '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})};
 const fmtD=t=>new Date(t).toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'numeric'});
 const KS='darts-wm-settings';
-const SDEF={look:'dark',acc:'red',size:'n',cel:'1',toast:'1',anim:'1',start:'home'};
+const SDEF={look:'dark',acc:'red',size:'n',cel:'1',toast:'1',anim:'1',start:'home',fun:'1'};
 const ACC={red:'#e0362b',orange:'#e8731c',blue:'#2f6fdf',pink:'#e0387d',lila:'#7b4fd6'};
 let ST=Object.assign({},SDEF,ld(KS,d=>!!d&&typeof d==='object')||{});
 const mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: light)'):null;
@@ -684,7 +688,19 @@ const PD=[
  {id:'s8',t:3,l:'Darts-Tausch im Match',d:'Ein Spieler wechselt mitten im Match Pfeile, Schäfte oder Flights.'},
  {id:'s9',t:3,l:'160+ Checkout',d:'Ein Rest von 160 oder mehr wird ausgecheckt.'},
  {id:'s10',t:3,l:'Shanghai-Finish',d:'Die 120 wird klassisch über Single 20, Triple 20 und Doppel 20 gecheckt.'},
- {id:'s11',t:3,l:'Drei Darts im Bull',d:'Ein Spieler bringt in einer Aufnahme alle drei Pfeile im Bull unter, grün oder rot.'}
+ {id:'s11',t:3,l:'Drei Darts im Bull',d:'Ein Spieler bringt in einer Aufnahme alle drei Pfeile im Bull unter, grün oder rot.'},
+ {id:'f1',t:1,fun:1,l:'Walk-on-Tänzchen',d:'Ein Spieler tanzt beim Einlauf zur Bühne oder lässt sich feiern.'},
+ {id:'f2',t:1,fun:1,l:'Fan bettelt um einen Dart',d:'Ein Fan hält ein Schild hoch und bittet um einen Pfeil oder ein Andenken.'},
+ {id:'f3',t:1,fun:1,l:'Weih'+SH+'nachts'+SH+'pulli im Bild',d:'Die Kamera zeigt einen Fan im Weihnachtspullover.'},
+ {id:'f4',t:1,fun:1,l:'Fassungs'+SH+'loser Blick zum Board',d:'Nach einem Fehlwurf starrt ein Spieler ungläubig aufs Board.'},
+ {id:'f5',t:2,fun:1,l:'Bier'+SH+'becher-Schlange',d:'Fans stapeln leere Becher zu einer langen Schlange und halten sie hoch. Ein Ally-Pally-Klassiker.'},
+ {id:'f6',t:2,fun:1,l:'La Ola im Ally Pally',d:'Die Welle läuft einmal durch die ganze Halle.'},
+ {id:'f7',t:2,fun:1,l:'Hand ans Ohr',d:'Ein Spieler hält nach einem Treffer die Hand ans Ohr und fordert mehr Lärm vom Publikum.'},
+ {id:'f8',t:2,fun:1,l:'Caller verhaspelt sich',d:'Der Caller ruft eine falsche Punktzahl oder verspricht sich hörbar.'},
+ {id:'f9',t:2,fun:1,l:'Selfie beim Walk-on',d:'Ein Spieler macht beim Einlauf ein Selfie mit Fans.'},
+ {id:'f10',t:3,fun:1,l:'Fan schläft im Bild',d:'Die Kamera erwischt einen Fan beim Nickerchen.'},
+ {id:'f11',t:3,fun:1,l:'Dart fällt aus der Hand',d:'Einem Spieler rutscht ein Pfeil aus der Hand oder fällt vor dem Wurf zu Boden.'},
+ {id:'f12',t:3,fun:1,l:'Spieler küsst den Dart',d:'Ein Spieler gibt seinem Pfeil einen Kuss, vor dem Wurf oder nach dem Checkout.'}
 ];
 const BD=Object.fromEntries(PD.map(p=>[p.id,p]));
 BD.free={id:'free',t:0,l:'Game on!',d:'Das Freifeld in der Mitte gibt es geschenkt.'};
@@ -700,7 +716,7 @@ const okD=d=>!!(d&&d.v===1&&typeof d.salt==='number'&&d.days&&typeof d.days==='o
 const makeCells=(day,mix)=>{
   const r=rng(hash(D.salt+'|'+day.k+'|'+mix));
   const dist=day.m>=6?[8,11,5]:day.m>=4?[9,10,5]:[11,10,3];
-  const pick=(t,n)=>shuf(PD.filter(p=>p.t===t&&(p.min||0)<=day.m).map(p=>p.id),r).slice(0,n);
+  const pick=(t,n)=>shuf(PD.filter(p=>p.t===t&&(p.min||0)<=day.m&&(ST.fun!=='0'||!p.fun)).map(p=>p.id),r).slice(0,n);
   const ids=shuf([...pick(1,dist[0]),...pick(2,dist[1]),...pick(3,dist[2])],r);
   ids.splice(12,0,'free');
   return ids;
@@ -758,7 +774,17 @@ const PM=[
  {id:'s9',t:3,l:'Darts-Tausch',d:'Ein Spieler wechselt mitten im Match Pfeile, Schäfte oder Flights.'},
  {id:'s10',t:3,l:'Leg in 10 Darts',d:'Ein Leg wird mit 10 oder weniger Pfeilen gecheckt.'},
  {id:'s11',t:3,l:'Shanghai-Finish',d:'Die 120 wird über Single 20, Triple 20 und Doppel 20 gecheckt.'},
- {id:'s12',t:3,l:'Drei Darts im Bull',d:'Ein Spieler bringt in einer Aufnahme alle drei Pfeile im Bull unter, grün oder rot.'}
+ {id:'s12',t:3,l:'Drei Darts im Bull',d:'Ein Spieler bringt in einer Aufnahme alle drei Pfeile im Bull unter, grün oder rot.'},
+ {id:'f1',t:1,fun:1,l:'{X} greift zum Handtuch',d:'{X} wischt sich während des Matches mit dem Handtuch Schweiß oder Hände ab.'},
+ {id:'f2',t:1,fun:1,l:'Fassungs'+SH+'loser Blick zum Board',d:'Nach einem Fehlwurf starrt einer der beiden ungläubig aufs Board.'},
+ {id:'f3',t:2,fun:1,l:'{X} tanzt beim Walk-on',d:'{X} tanzt beim Einlauf oder klatscht mit den Fans ab.'},
+ {id:'f4',t:2,fun:1,l:'Weih'+SH+'nachts'+SH+'pulli im Bild',d:'Während des Matches zeigt die Kamera einen Fan im Weihnachtspullover.'},
+ {id:'f5',t:2,fun:1,l:'Kommentator flippt aus',d:'Ein Kommentator schreit vor Begeisterung ins Mikro.'},
+ {id:'f6',t:2,fun:1,l:'Fan bettelt um einen Dart',d:'Während des Matches ist ein Schild im Bild, auf dem ein Fan um einen Pfeil bittet.'},
+ {id:'f7',t:3,fun:1,l:'{X} hält die Hand ans Ohr',d:'{X} fordert nach einem Treffer mit der Hand am Ohr mehr Lärm vom Publikum.'},
+ {id:'f8',t:3,fun:1,l:'Bier'+SH+'becher-Schlange im Bild',d:'Während des Matches ist eine Schlange aus gestapelten Bierbechern zu sehen.'},
+ {id:'f9',t:3,fun:1,l:'La Ola während des Matches',d:'Die Welle läuft durch die Halle, während das Match läuft.'},
+ {id:'f10',t:3,fun:1,l:'Dart fällt aus der Hand',d:'Einem der beiden rutscht ein Pfeil aus der Hand oder fällt vor dem Wurf zu Boden.'}
 ];
 const BM=Object.fromEntries(PM.map(p=>[p.id,p]));
 const KM='darts-wm-match-bingo-2027';
@@ -863,7 +889,7 @@ const flagOf=n=>FLAG[CC[n]]||'linear-gradient(135deg,#5a5a5a,#2e2e2e)';
 const rankTxt=n=>{const i=RANK.indexOf(n);return i<0?'Nicht gesetzt':i<32?`Platz ${i+1}, gesetzt`:'Top 40, nicht gesetzt'};
 
 const newMatch=(a,b)=>{
-  const pick=(t,n)=>shuf(PM.filter(p=>p.t===t).map(p=>p.id)).slice(0,n);
+  const pick=(t,n)=>shuf(PM.filter(p=>p.t===t&&(ST.fun!=='0'||!p.fun)).map(p=>p.id)).slice(0,n);
   const ids=shuf([...pick(1,8),...pick(2,6),...pick(3,2)]);
   return{a:clean(a)||'Spieler 1',b:clean(b)||'Spieler 2',cells:ids.map(id=>({id,x:BM[id].l.includes('{X}')?(Math.random()<.5?'a':'b'):null})),marks:{},t:Date.now()};
 };
@@ -1044,7 +1070,7 @@ const MODES_DAY_TODAY=()=>{const r=rec(cur);const h=r.cells.filter(id=>id!=='fre
 
 /* ---------- gemeinsamer Motor ---------- */
 let W=null,D=null,X=null,tab='wm';
-const itemFrom=(p,free,on,ts)=>({t:p.t,free,html:esc(p.l),plain:plain(p.l),desc:p.d,on,ts});
+const itemFrom=(p,free,on,ts)=>({t:p.t,free,fun:!!p.fun,html:esc(p.l),plain:plain(p.l),desc:p.d,on,ts});
 const MODES={
   wm:{size:5,done:'Die ganze Karte ist voll.',
     items:()=>W.cells.map(id=>itemFrom(BW[id],id==='free',id==='free'||!!W.marks[id],W.marks[id])),
@@ -1053,7 +1079,7 @@ const MODES={
     items:()=>{const r=rec(sel);return r.cells.map(id=>itemFrom(BD[id],id==='free',id==='free'||!!r.marks[id],r.marks[id]))},
     toggle:i=>{const r=rec(sel),id=r.cells[i];if(r.marks[id])delete r.marks[id];else r.marks[id]=Date.now();sv(KD,D)}},
   match:{size:4,done:'Alle 16 Felder in einem Match.',
-    items:()=>X.cur.cells.map((c,i)=>({t:BM[c.id].t,free:false,html:mhtml(X.cur,c),plain:mtxt(X.cur,c,'l'),desc:mtxt(X.cur,c,'d'),on:!!X.cur.marks[i],ts:X.cur.marks[i]})),
+    items:()=>X.cur.cells.map((c,i)=>({t:BM[c.id].t,free:false,fun:!!BM[c.id].fun,html:mhtml(X.cur,c),plain:mtxt(X.cur,c,'l'),desc:mtxt(X.cur,c,'d'),on:!!X.cur.marks[i],ts:X.cur.marks[i]})),
     toggle:i=>{const m=X.cur;if(m.marks[i])delete m.marks[i];else m.marks[i]=Date.now();sv(KM,X)}}
 };
 const wonOf=(size,it)=>LN[size].filter(L=>L.every(i=>it[i].on));
@@ -1123,7 +1149,7 @@ let sk='wm',si=-1,last=null,cfFn=null;
 const openSheet=(k,i)=>{
   sk=k;si=i;last=document.activeElement;
   const x=MODES[k].items()[i];
-  $('stier').textContent=x.free?'Freifeld':'Schwierigkeit: '+T[x.t];
+  $('stier').textContent=x.free?'Freifeld':(x.fun?'Spaßfeld · ':'')+'Schwierigkeit: '+T[x.t];
   $('st').textContent=x.plain;
   $('sd').textContent=x.desc;
   $('swhen').textContent=x.on&&x.ts?'Abgehakt am '+fmt(x.ts):'';
