@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Darts-WM Bingo</title>
-<meta name="claude:search" content="Ein Bingo-Spiel zur Darts-Weltmeisterschaft im Alexandra Palace mit einer Startseite und vier Bereichen in einer Leiste unten: eine Karte für die ganze WM, eine neue Karte für jeden Spieltag und eine schnelle 4 mal 4 Karte für jedes einzelne Match. Im Match-Modus zeigt ein Spielplan der ersten beiden Runden die nächsten Paarungen, ein Tipp startet die Karte, und ein Sammelalbum füllt sich mit allen 128 Spielern als normale, Gold- oder Diamant-Karten. In den Einstellungen lassen sich Hell- und Dunkelmodus, Akzentfarbe und Schriftgröße wählen. Karten lassen sich als Bild teilen, Spieltag- und Match-Karten enthalten auch Spaßfelder zur Hallenstimmung. Man tippt Felder wie Neun-Darter, 170er Checkout, Bust oder Kostüm im Publikum an, hakt sie ab und sammelt Bingos. Dunkles Design in Dartboard-Farben Rot, Grün, Schwarz und Creme. Auch bekannt als Darts-Bingo, WM-Bingo oder Ally-Pally-Bingo.">
+<meta name="claude:search" content="Ein Bingo-Spiel zur Darts-Weltmeisterschaft im Alexandra Palace mit einer Startseite und vier Bereichen in einer Leiste unten: eine Karte für die ganze WM, eine neue Karte für jeden Spieltag und eine schnelle 4 mal 4 Karte für jedes einzelne Match. Im Match-Modus zeigt ein Spielplan der ersten beiden Runden die nächsten Paarungen, ein Tipp startet die Karte, und ein Sammelalbum füllt sich mit allen 128 Spielern als normale, Gold- oder Diamant-Karten. In den Einstellungen lassen sich Hell- und Dunkelmodus, Akzentfarbe und Schriftgröße wählen. Ein Werbe-Bingo für die Werbepausen gibt es auch. Karten lassen sich als Bild teilen, Spieltag- und Match-Karten enthalten auch Spaßfelder zur Hallenstimmung. Man tippt Felder wie Neun-Darter, 170er Checkout, Bust oder Kostüm im Publikum an, hakt sie ab und sammelt Bingos. Dunkles Design in Dartboard-Farben Rot, Grün, Schwarz und Creme. Auch bekannt als Darts-Bingo, WM-Bingo oder Ally-Pally-Bingo.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -63,7 +63,7 @@ html{scroll-padding-top:84px}
 .qbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;display:block;margin:auto}
 .qbtn{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--edge);background:var(--s1);color:var(--ink);font:800 21px/1 'Bingo Cond',sans-serif}
 .bnav{position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--s2);border-top:1px solid var(--edge);padding:6px max(2vw,6px) calc(6px + env(safe-area-inset-bottom,0px))}
-.bnav .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+.bnav .wrap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px}
 .bnav button{background:none;border:0;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;font:600 13px/1 'Bingo Text',sans-serif;border-radius:12px;padding:4px 0}
 .bnav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
 .bnav button.sel{color:var(--ink);background:color-mix(in srgb,var(--red) 18%,transparent)}
@@ -81,6 +81,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .tile b{font:800 clamp(30px,8vw,40px)/1.05 'Bingo Cond',sans-serif}
 .tile small{font-size:13px;color:var(--mut)}
 .tile small.g{color:var(--grn);font-weight:600}
+.tile:last-child:nth-child(odd){grid-column:1/-1;min-height:84px}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--s1);border-radius:999px;padding:4px;margin:10px 0 18px}
 .seg button{min-height:42px;border:0;border-radius:999px;background:none;color:var(--mut);font-weight:600;font-size:15px;padding:0 4px}
 .seg button.sel{background:var(--ink);color:var(--bg)}
@@ -268,6 +269,28 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
   </div>
 </section>
 
+<!-- Werbung -->
+<section id="p-ad" aria-labelledby="ad-h" hidden>
+  <div class="band pg">
+    <div class="wrap">
+      <div class="ph"><h2 class="pt" id="ad-h">Werbe-Bingo</h2><button class="hq" type="button" data-help="ad">So geht's</button></div>
+      <p class="lead">Für die Werbepausen, wenn du im Free-TV schaust. Jeden Spieltag eine neue Karte: Hak ab, was in den Spots vorkommt.</p>
+      <p class="note" id="ad-note"></p>
+      <div class="stats">
+        <div class="fig"><b id="ad-n">0/24</b><span>Felder getroffen</span></div>
+        <div class="fig" id="ad-bf"><b id="ad-b">0</b><span id="ad-bl">Bingos heute</span></div>
+        <div class="fig"><b id="ad-tot">0</b><span>Werbe-Bingos insgesamt</span></div>
+      </div>
+      <div class="grid" id="ad-grid" data-k="ad" role="group" aria-label="Werbe-Bingo-Karte"></div>
+      <p class="key"><span class="l1"><i></i><em></em> leicht</span><span class="l2"><i></i><em></em> mittel</span><span class="l3"><i></i><em></em> schwer</span><span><b class="sw" style="background:var(--red)"></b> passiert</span><span><b class="sw" style="background:var(--grn)"></b> Bingo-Reihe</span></p>
+      <div class="acts">
+        <button class="btn red" id="ad-copy" type="button">Teilen</button>
+        <button class="btn" id="ad-mix" type="button">Karte neu mischen</button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- Album -->
 <section id="p-album" aria-labelledby="al-h" hidden>
   <div class="band pg">
@@ -292,6 +315,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
   </div>
 </section>
 </main>
+<footer class="foot2"><button type="button" id="imp-open">Impressum und Datenschutz</button></footer>
 
 <style>
 .info{background:var(--s1);border-top:2px solid var(--edge)}
@@ -467,13 +491,15 @@ h2{font-size:30px;font-weight:800;font-style:italic;margin-bottom:10px}
     <p>Jeden der 20 Spieltage eine neue Karte. Es zählt nur, was an dem Tag passiert. Matches nach Mitternacht gehören zum Vortag. Vergangene Tage kannst du nachtragen.</p>
     <h4 id="help-match">Match</h4>
     <p>Eine kleine 4 × 4-Karte pro Match. Wähl das Match im Spielplan, tipp vor dem ersten Haken den Sieger und trag nach dem Match ein, wer gewonnen hat.</p>
+    <h4 id="help-ad">Werbe-Bingo</h4>
+    <p>Für die Werbepausen im Free-TV. Jeden Spieltag eine neue Karte mit Arten von Werbung, etwa Autowerbung, Spot mit Weihnachtsmann oder derselbe Spot zweimal in einer Pause. Marken sind bewusst keine dabei.</p>
     <h4 id="help-album">Album</h4>
     <p>Hakst du in einem Match mindestens ein Feld ab, kommen beide Spieler ins Album. Mit Bingo wird ihre Karte Gold, mit Blackout Diamant. Für einen richtig getippten Sieger gibt es einen grünen Haken. Tipp auf eine Karte für den Steckbrief.</p>
     <h4>Spaßfelder</h4>
     <p>Im Spieltag- und Match-Bingo gibt es auch Felder rund um die Stimmung in der Halle, etwa Bierbecher-Schlange oder La Ola. In den Einstellungen kannst du sie für neue Karten abschalten.</p>
     <h4>Zeichen auf den Karten</h4>
     <p>Punkte oben links zeigen, wie schwer ein Feld ist: einer leicht, zwei mittel, drei schwer. Rot heißt passiert, grün gehört zu einer fertigen Bingo-Reihe.</p>
-    <div class="row"><button class="btn dark" id="hx" type="button">Alles klar</button></div>
+    <div class="row"><button class="btn dark" id="hx" type="button">Alles klar</button><button class="lnk dk" type="button" id="help-imp">Impressum und Datenschutz</button></div>
   </div>
 </div>
 <div class="ov" id="set" hidden>
@@ -496,10 +522,12 @@ h2{font-size:30px;font-weight:800;font-style:italic;margin-bottom:10px}
     <p class="sl">Spaßfelder im Spieltag- und Match-Bingo (für neue Karten)</p>
     <div class="opt" data-k="fun"><button type="button" data-v="1">An</button><button type="button" data-v="0">Aus</button></div>
     <p class="sl">Beim Öffnen starten mit</p>
-    <div class="opt" data-k="start"><button type="button" data-v="home">Heute</button><button type="button" data-v="wm">Ganze WM</button><button type="button" data-v="day">Spieltag</button><button type="button" data-v="match">Match</button><button type="button" data-v="album">Album</button></div>
+    <div class="opt" data-k="start"><button type="button" data-v="home">Heute</button><button type="button" data-v="wm">Ganze WM</button><button type="button" data-v="day">Spieltag</button><button type="button" data-v="match">Match</button><button type="button" data-v="ad">Werbung</button><button type="button" data-v="album">Album</button></div>
     <h4 class="sh4">Profil</h4>
     <label class="sl" for="set-name">Dein Name, erscheint beim Teilen</label>
     <input id="set-name" class="sin" type="text" maxlength="24" autocomplete="nickname" placeholder="Dein Name">
+    <h4 class="sh4">Konto und Abgleich</h4>
+    <div id="acct"></div>
     <h4 class="sh4">Spielstand</h4>
     <p>Alles wird nur in diesem Browser gespeichert. So nimmst du deinen Stand auf ein anderes Gerät oder in die App mit.</p>
     <p class="sl">1. Auf dem alten Gerät</p>
@@ -509,10 +537,16 @@ h2{font-size:30px;font-weight:800;font-style:italic;margin-bottom:10px}
     <div class="row"><button class="btn red" id="bk-load" type="button">Code laden</button><label class="btn dark" for="bk-up" tabindex="0" role="button">Datei laden</label><input type="file" id="bk-up" accept=".txt,text/plain" hidden></div>
     <p class="bkmsg" id="bk-msg" role="status" aria-live="polite"></p>
     <div class="row" style="margin-top:26px"><button class="btn dark" id="reset" type="button">Alles zurücksetzen</button><button class="btn red" id="setx" type="button">Fertig</button></div>
+    <div class="row"><button class="lnk dk" id="set-imp" type="button">Impressum und Datenschutz</button></div>
   </div>
 </div>
 <style>
 #cf{z-index:12}
+.foot2{text-align:center;padding:4px 16px 14px}
+.foot2 button{background:none;border:0;color:var(--mut);text-decoration:underline;min-height:44px;font:400 14px 'Bingo Text',sans-serif;padding:0 8px}
+.legal p{font-size:15px!important;line-height:1.5}
+.legal a{color:var(--cink)}
+.lnk.dk{color:#6b6250;font-size:15px;min-height:44px}
 .sh4{font:800 italic 22px/1.1 'Bingo Cond',sans-serif;margin:22px 0 6px;padding-top:14px;border-top:1px solid #d6ccb4}
 .sl{display:block;font-size:14px!important;color:#6b6250;margin:12px 0 6px!important}
 .opt{display:flex;flex-wrap:wrap;gap:8px}
@@ -545,15 +579,67 @@ label.btn{display:inline-flex;align-items:center;cursor:pointer}
 #shr-img{display:block;width:100%;max-width:420px;margin:4px auto 8px;aspect-ratio:4/5;border-radius:12px;background:#121212;object-fit:contain}
 a.btn{display:inline-flex;align-items:center;text-decoration:none}
 </style>
+<div class="ov" id="imp" hidden>
+  <div class="sh long legal" role="dialog" aria-modal="true" aria-labelledby="imp-h">
+    <h3 id="imp-h">Impressum</h3>
+    <p class="sl">Angaben nach § 5 DDG und § 18 Abs. 1 MStV</p>
+    <p><b>Julian Wagner</b><br>87471 Durach</p>
+    <p>E-Mail: <a href="mailto:julian.wagner08@gmx.de">julian.wagner08@gmx.de</a></p>
+    <p>Dies ist ein privates, nicht kommerzielles Fan-Projekt ohne Werbung. Es besteht keine Verbindung zur PDC, zum Veranstalter der Darts-WM, zu Sendern oder zu den Spielern. Alle genannten Namen gehören ihren jeweiligen Inhabern. Spielplan, Spielerdaten und Ergebnisse ohne Gewähr.</p>
+    <h4 class="sh4">Datenschutz</h4>
+    <p><b>Verantwortlich</b> ist Julian Wagner, erreichbar über die oben genannte E-Mail-Adresse.</p>
+    <p><b>Keine Cookies, kein Tracking.</b> Die Seite setzt keine Cookies, nutzt keine Analyse- oder Werbedienste und sendet keine Daten an den Betreiber.</p>
+    <p><b>Ohne Konto bleibt dein Spielstand bei dir.</b> Karten, Haken, Tipps, Album und Einstellungen liegen nur im Speicher deines Browsers (Local Storage). Löschen kannst du sie jederzeit über Einstellungen → „Alles zurücksetzen“ oder über die Browserdaten.</p>
+    <p><b>Mit Konto (freiwillig).</b> Wenn du dich mit deiner E-Mail-Adresse anmeldest, werden diese Adresse und dein Spielstand auf Servern des Dienstleisters Supabase gespeichert. Der Server steht in der EU. Den Cloud-Stand kannst du in den Einstellungen löschen.</p>
+    <p><b>Schriften</b> sind direkt in die Seite eingebaut. Es werden dafür keine Daten an Google oder andere Dienste geschickt.</p>
+    <p id="imp-host"></p>
+    <p><b>Deine Rechte:</b> Du hast nach der DSGVO unter anderem das Recht auf Auskunft, Berichtigung und Löschung sowie das Recht, dich bei einer Datenschutz-Aufsichtsbehörde zu beschweren.</p>
+    <p class="sl">Schriften: Roboto und Roboto Condensed, SIL Open Font License. Stand: Dezember 2026.</p>
+    <div class="row"><button class="btn red" id="imp-x" type="button">Schließen</button></div>
+  </div>
+</div>
+<div class="ov" id="lg" hidden>
+  <div class="sh long" role="dialog" aria-modal="true" aria-labelledby="lg-h">
+    <h3 id="lg-h">Anmelden</h3>
+    <div id="lg-s1">
+      <p class="sl">Du bekommst einen Anmelde-Link per E-Mail. Danach ist dein Spielstand auf allen Geräten gleich.</p>
+      <label class="sl" for="lg-mail">E-Mail-Adresse</label>
+      <input id="lg-mail" class="sin" type="email" autocomplete="email" placeholder="name@beispiel.de">
+      <div class="row"><button class="btn red" id="lg-send" type="button">Link senden</button></div>
+    </div>
+    <div id="lg-s2" hidden>
+      <p>Wir haben einen Link an <b id="lg-to"></b> geschickt. Öffne die E-Mail auf diesem Gerät und tippe auf „Sign in“. Schau auch im Spam-Ordner nach.</p>
+      <div class="row"><button class="btn dark" id="lg-back" type="button">Andere E-Mail</button></div>
+    </div>
+    <h4 class="sh4">App auf dem Home-Bildschirm?</h4>
+    <p class="sl">Auf dem iPhone öffnet sich der Link im Browser und nicht in der App. Melde dich dort an, kopiere den Übertragungscode und füge ihn hier ein.</p>
+    <input id="lg-code" class="sin" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Übertragungscode" aria-label="Übertragungscode">
+    <div class="row"><button class="btn red" id="lg-ok" type="button">Mit Code anmelden</button></div>
+    <p class="bkmsg" id="lg-msg" role="status" aria-live="polite"></p>
+    <div class="row"><button class="btn dark" id="lg-x" type="button">Schließen</button></div>
+  </div>
+</div>
+<div class="ov" id="tx" hidden>
+  <div class="sh" role="dialog" aria-modal="true" aria-labelledby="tx-h">
+    <h3 id="tx-h">Angemeldet</h3>
+    <p>Du bist in diesem Browser angemeldet als <b id="tx-mail"></b>.</p>
+    <p>Spielst du in der App auf dem Home-Bildschirm? Dann kopiere diesen Code und füge ihn in der App unter Einstellungen → „Mit E-Mail anmelden“ ein. Dieser Browser wird dabei abgemeldet.</p>
+    <input id="tx-code" class="sin" type="text" readonly aria-label="Übertragungscode">
+    <div class="row"><button class="btn red" id="tx-copy" type="button">Code für die App kopieren</button></div>
+    <p class="bkmsg" id="tx-msg" role="status" aria-live="polite"></p>
+    <div class="row"><button class="btn dark" id="tx-x" type="button">Hier weiterspielen</button></div>
+  </div>
+</div>
 <div class="cel" id="cel" hidden><div><b id="celt">Bingo!</b><span id="cels"></span></div></div>
 <div class="toast" id="toast" role="status" hidden></div>
 
 <nav class="bnav" aria-label="Bereiche">
   <div class="wrap">
     <button type="button" id="t-home" data-h="heute" class="sel" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7v9h-5.5v-6h-6v6H3.5z"/></svg>Heute</button>
-    <button type="button" id="t-wm" data-h="wm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3.2 4M17 6h3a3 3 0 0 1-3.2 4M12 14v4M8 21h8M9.5 18h5"/></svg>Ganze WM</button>
+    <button type="button" id="t-wm" data-h="wm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3.2 4M17 6h3a3 3 0 0 1-3.2 4M12 14v4M8 21h8M9.5 18h5"/></svg>WM</button>
     <button type="button" id="t-day" data-h="spieltag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Spieltag</button>
     <button type="button" id="t-match" data-h="match"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg>Match</button>
+    <button type="button" id="t-ad" data-h="werbung"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12.5" rx="2.2"/><path d="M9 21h6M12 18.5V21M9 2.8 12 6l3-3.2"/></svg>Werbung</button>
     <button type="button" id="t-album" data-h="album"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="11.5" height="15.5" rx="2"/><path d="M8.5 21h9a2 2 0 0 0 2-2V7.5"/></svg>Album</button>
   </div>
 </nav>
@@ -571,7 +657,7 @@ const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.i
 const hash=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
 const shuf=(a,r=Math.random)=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const ld=(k,ok)=>{try{const d=JSON.parse(localStorage.getItem(k));if(ok(d))return d}catch(e){}return null};
-const sv=(k,o)=>{try{localStorage.setItem(k,JSON.stringify(o))}catch(e){}};
+const sv=(k,o)=>{try{localStorage.setItem(k,JSON.stringify(o))}catch(e){}if(/^darts-wm-(bingo|spieltag|match|werbe)-/.test(k))syncMark()};
 const fmt=t=>{const d=new Date(t);return d.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'numeric'})+' '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})};
 const fmtD=t=>new Date(t).toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'numeric'});
 const KS='darts-wm-settings';
@@ -936,6 +1022,54 @@ const renderPlan=()=>{
   }).join('');
 };
 
+/* ---------- Werbe-Bingo ---------- */
+const PA=[
+ {id:'a1',t:1,l:'Auto'+SH+'werbung',d:'Ein Spot für ein Auto oder eine Automarke.'},
+ {id:'a2',t:1,l:'Sportwetten-Werbung',d:'Ein Anbieter für Sportwetten macht Werbung.'},
+ {id:'a3',t:1,l:'Weih'+SH+'nachts'+SH+'mann im Spot',d:'Der Weihnachtsmann, oder jemand in seinem Kostüm, taucht in einem Werbespot auf.'},
+ {id:'a4',t:1,l:'Super'+SH+'markt-Werbung',d:'Ein Supermarkt oder Discounter wirbt mit Angeboten.'},
+ {id:'a5',t:1,l:'Sender wirbt für sich',d:'Der Sender macht Werbung für eine eigene Sendung oder Übertragung.'},
+ {id:'a6',t:1,l:'Handyspiel-Werbung',d:'Ein Spot für ein Spiel aufs Handy.'},
+ {id:'a7',t:1,l:'Gleicher Spot zweimal',d:'Derselbe Werbespot läuft zweimal in einer Werbepause.'},
+ {id:'a8',t:1,l:'Schnee im Spot',d:'In einem Werbespot liegt Schnee oder es schneit.'},
+ {id:'a9',t:1,l:'Liefer'+SH+'dienst-Werbung',d:'Werbung für Essen oder Einkäufe, die man sich liefern lässt.'},
+ {id:'a10',t:1,l:'Handy'+SH+'tarif-Werbung',d:'Werbung für Handytarif, Smartphone oder Internetanschluss.'},
+ {id:'a11',t:1,l:'Parfüm-Werbung',d:'Ein Duft wird beworben, gern mit viel Glitzer und Zeitlupe.'},
+ {id:'a12',t:1,l:'Spiel'+SH+'zeug-Werbung',d:'Werbung für Spielzeug, passend zu Weihnachten.'},
+ {id:'a13',t:1,l:'Weih'+SH+'nachts'+SH+'musik im Spot',d:'Ein Werbespot läuft mit Weihnachtsmusik im Hintergrund.'},
+ {id:'b1',t:2,l:'Werbung im Krimi-Moment',d:'Die Übertragung geht genau dann in die Werbung, wenn es gerade richtig spannend ist.'},
+ {id:'b2',t:2,l:'Versiche'+SH+'rungs-Werbung',d:'Eine Versicherung wirbt um dich.'},
+ {id:'b3',t:2,l:'Bier'+SH+'werbung',d:'Ein Spot für Bier, mit oder ohne Alkohol.'},
+ {id:'b4',t:2,l:'Möbel'+SH+'haus-Werbung',d:'Ein Möbelhaus wirbt mit Sofas, Küchen oder Rabatten.'},
+ {id:'b5',t:2,l:'Kinofilm-Trailer',d:'In der Pause läuft die Vorschau auf einen Kinofilm.'},
+ {id:'b6',t:2,l:'Baumarkt-Werbung',d:'Ein Baumarkt macht Werbung.'},
+ {id:'b7',t:2,l:'Urlaubs-Werbung',d:'Werbung für Reisen, Flüge oder Hotels.'},
+ {id:'b8',t:2,l:'Hund oder Katze im Spot',d:'Ein Hund oder eine Katze spielt in einem Werbespot mit.'},
+ {id:'b9',t:2,l:'Promi im Werbespot',d:'Eine bekannte Person spielt in einem Spot mit.'},
+ {id:'b10',t:2,l:'Rabatt in Prozent',d:'Ein Spot verspricht einen Rabatt mit großer Prozentzahl.'},
+ {id:'b11',t:2,l:'„Zu Risiken und Neben'+SH+'wirkungen …“',d:'Werbung für ein Medikament, mit dem bekannten Pflichtsatz am Ende.'},
+ {id:'b12',t:2,l:'Fußballer im Spot',d:'Ein Fußballspieler wirbt für etwas.'},
+ {id:'b13',t:2,l:'Lotto-Werbung',d:'Werbung für Lotto oder eine Lotterie mit Jackpot.'},
+ {id:'b14',t:2,l:'Ohrwurm-Jingle',d:'Ein Werbelied, das du sofort mitsingen kannst.'},
+ {id:'b15',t:2,l:'Werbe'+SH+'pause über 5 Minuten',d:'Eine einzelne Werbepause dauert länger als fünf Minuten.'},
+ {id:'c1',t:3,l:'Darts im Werbespot',d:'In einem Spot wird Darts gespielt oder eine Dartscheibe gezeigt.'},
+ {id:'c2',t:3,l:'Darts-Profi wirbt',d:'Ein Darts-Spieler tritt selbst in einem Werbespot auf.'},
+ {id:'c3',t:3,l:'Drei Spots, eine Branche',d:'Drei Spots aus derselben Branche laufen direkt hintereinander, zum Beispiel drei Autos.'},
+ {id:'c4',t:3,l:'Spot komplett auf Englisch',d:'Ein Werbespot läuft vollständig auf Englisch.'},
+ {id:'c5',t:3,l:'Schwarz-Weiß-Spot',d:'Ein Werbespot ist komplett schwarz-weiß.'},
+ {id:'c6',t:3,l:'Lama oder Alpaka',d:'Ein Lama oder Alpaka hat einen Auftritt in einem Spot.'},
+ {id:'c7',t:3,l:'Spot direkt doppelt',d:'Derselbe Spot läuft zweimal direkt hintereinander.'}
+];
+const BA=Object.fromEntries(PA.map(p=>[p.id,p]));
+BA.free={id:'free',t:0,l:'Werbung!',d:'Das Freifeld gibt es geschenkt, genau wie die nächste Werbepause.'};
+const KA='darts-wm-werbe-bingo-2027';
+let A=null;
+const okA=d=>!!(d&&d.v===1&&typeof d.salt==='number'&&d.days&&typeof d.days==='object');
+const okRecA=x=>!!(x&&Array.isArray(x.cells)&&x.cells.length===25&&x.cells.every(id=>BA[id])&&x.marks&&typeof x.marks==='object');
+const makeAd=(k,mix)=>{const r=rng(hash(A.salt+'|ad|'+k+'|'+mix));const pick=(t,n)=>shuf(PA.filter(p=>p.t===t).map(p=>p.id),r).slice(0,n);const ids=shuf([...pick(1,9),...pick(2,10),...pick(3,5)],r);ids.splice(12,0,'free');return ids};
+const recA=()=>{const k=DAYS[cur].k;let r=A.days[k];if(!okRecA(r)){r={mix:0,cells:makeAd(k,0),marks:{}};A.days[k]=r;sv(KA,A)}return r};
+const adBingos=r=>LN[5].filter(L=>L.every(i=>r.cells[i]==='free'||!!r.marks[r.cells[i]])).length;
+
 /* ---------- Sammelalbum ---------- */
 const PL=R1.flatMap((r,i)=>[{n:r[2],i:i+1,v:'a'},{n:r[3],i:i+1,v:'b'}]);
 const norm=s=>clean(s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\./g,'').toLowerCase();
@@ -1013,6 +1147,7 @@ const allMarks=()=>{
   for(const[id,ts]of Object.entries(W.marks))if(BW[id])o.push([ts,BW[id].t]);
   for(const r of Object.values(D.days))if(okRec(r))for(const[id,ts]of Object.entries(r.marks))if(BD[id])o.push([ts,BD[id].t]);
   for(const r of allRecs())for(const m of r.mk||[])if(Array.isArray(m))o.push(m);
+  if(A)for(const r of Object.values(A.days))if(okRecA(r))for(const[id,ts]of Object.entries(r.marks))if(BA[id])o.push([ts,BA[id].t]);
   return o;
 };
 const ctxAll=()=>({recs:allRecs(),marks:allMarks()});
@@ -1062,7 +1197,8 @@ const renderHome=()=>{
     tile('wm','Ganze WM',w.filter(x=>x.on&&!x.free).length+'/24',wb?`${wb} ${wb===1?'Bingo':'Bingos'}`:'noch kein Bingo',wb>0)+
     tile('spieltag',today?'Tageskarte heute':'Nächste Tageskarte',dy.h+'/24',dy.b?`${dy.b} ${dy.b===1?'Bingo':'Bingos'}`:'noch kein Bingo',dy.b>0)+
     tile('album','Album',got+'/128',gd?`${gd} Gold`:'Spieler gesammelt',gd>0)+
-    tile('tipps','Sieger-Tipps',tq.n?tq.ok+'/'+tq.n:'–',tq.n?'richtig getippt':'noch keine Tipps',false);
+    tile('tipps','Sieger-Tipps',tq.n?tq.ok+'/'+tq.n:'–',tq.n?'richtig getippt':'noch keine Tipps',false)+
+    (()=>{const r=recA(),h=r.cells.filter(id=>id!=='free'&&r.marks[id]).length,b=adBingos(r);return tile('werbung','Werbe-Bingo heute',h+'/24',b?`${b} ${b===1?'Bingo':'Bingos'}`:'für die Werbepausen',b>0)})();
   topSub();
 };
 const topSub=()=>{const d=DAYS[cur],today=d.k===todayKey();$('top-sub').textContent=dstate==='over'?'WM vorbei':today?`Heute: Spieltag ${d.i+1} · ${d.r}`:`Nächster Spieltag: ${wd(d.k)} ${dm(d.k)}`};
@@ -1070,7 +1206,7 @@ const MODES_DAY_TODAY=()=>{const r=rec(cur);const h=r.cells.filter(id=>id!=='fre
 
 /* ---------- gemeinsamer Motor ---------- */
 let W=null,D=null,X=null,tab='wm';
-const itemFrom=(p,free,on,ts)=>({t:p.t,free,fun:!!p.fun,html:esc(p.l),plain:plain(p.l),desc:p.d,on,ts});
+const itemFrom=(p,free,on,ts)=>({t:p.t,free,fun:!!p.fun,raw:p.l,html:esc(p.l),plain:plain(p.l),desc:p.d,on,ts});
 const MODES={
   wm:{size:5,done:'Die ganze Karte ist voll.',
     items:()=>W.cells.map(id=>itemFrom(BW[id],id==='free',id==='free'||!!W.marks[id],W.marks[id])),
@@ -1078,8 +1214,11 @@ const MODES={
   day:{size:5,done:'Die ganze Tageskarte ist voll.',
     items:()=>{const r=rec(sel);return r.cells.map(id=>itemFrom(BD[id],id==='free',id==='free'||!!r.marks[id],r.marks[id]))},
     toggle:i=>{const r=rec(sel),id=r.cells[i];if(r.marks[id])delete r.marks[id];else r.marks[id]=Date.now();sv(KD,D)}},
+  ad:{size:5,done:'Die ganze Werbe-Karte ist voll.',
+    items:()=>{const r=recA();return r.cells.map(id=>itemFrom(BA[id],id==='free',id==='free'||!!r.marks[id],r.marks[id]))},
+    toggle:i=>{const r=recA(),id=r.cells[i];if(r.marks[id])delete r.marks[id];else r.marks[id]=Date.now();sv(KA,A)}},
   match:{size:4,done:'Alle 16 Felder in einem Match.',
-    items:()=>X.cur.cells.map((c,i)=>({t:BM[c.id].t,free:false,fun:!!BM[c.id].fun,html:mhtml(X.cur,c),plain:mtxt(X.cur,c,'l'),desc:mtxt(X.cur,c,'d'),on:!!X.cur.marks[i],ts:X.cur.marks[i]})),
+    items:()=>X.cur.cells.map((c,i)=>({t:BM[c.id].t,free:false,fun:!!BM[c.id].fun,raw:mtxt(X.cur,c,'l'),html:mhtml(X.cur,c),plain:mtxt(X.cur,c,'l'),desc:mtxt(X.cur,c,'d'),on:!!X.cur.marks[i],ts:X.cur.marks[i]})),
     toggle:i=>{const m=X.cur;if(m.marks[i])delete m.marks[i];else m.marks[i]=Date.now();sv(KM,X)}}
 };
 const wonOf=(size,it)=>LN[size].filter(L=>L.every(i=>it[i].on));
@@ -1142,7 +1281,14 @@ const renderM=()=>{
   renderNext();renderPlan();
   $('match-hist').innerHTML=X.past.length?X.past.map((x,i)=>{const r=resOf(x);const tp=x.tip?(r?(x.tip===r?' · <span class="g">Tipp richtig</span>':' · Tipp daneben'):` · Sieger? <span class="hb"><button type="button" data-hr="${i}" data-v="a">${esc(short(x.a))}</button><button type="button" data-hr="${i}" data-v="b">${esc(short(x.b))}</button></span>`):'';return `<li><time>${esc(fmtD(x.t))}</time><b>${esc(x.a)} – ${esc(x.b)}</b><span class="m">${esc(x.hits)}/16${x.bingos?` · <span class="g">${esc(x.bingos)} ${x.bingos===1?'Bingo':'Bingos'}</span>`:''}${tp}</span></li>`}).join(''):'<li class="empty">Noch keine abgeschlossenen Matches. Sobald du eine neue Karte startest, landet das aktuelle Match hier.</li>';
 };
-const renderTab=(k,scroll)=>{if(k==='home')renderHome();else if(k==='wm')renderW();else if(k==='day')renderD(scroll);else if(k==='match')renderM();else renderA()};
+const renderAd=()=>{
+  const g=drawGrid('ad'),d=DAYS[cur],tk=todayKey();
+  $('ad-note').innerHTML=dstate==='over'?'<b>Die WM ist vorbei.</b> Hier ist deine letzte Werbe-Karte.':d.k===tk?`<b>Werbe-Karte für heute,</b> ${esc(lng(d.k))} (${esc(d.r)}).`:`<b>Heute keine Übertragung.</b> Die Karte gilt für ${esc(lng(d.k))}.`;
+  $('ad-bl').textContent=g.all?'Blackout!':(g.w.length===1?'Bingo heute':'Bingos heute');
+  let tot=0;for(const r of Object.values(A.days))if(okRecA(r))tot+=adBingos(r);
+  $('ad-tot').textContent=tot;
+};
+const renderTab=(k,scroll)=>{if(k==='home')renderHome();else if(k==='wm')renderW();else if(k==='day')renderD(scroll);else if(k==='match')renderM();else if(k==='ad')renderAd();else renderA()};
 
 /* ---------- Dialoge ---------- */
 let sk='wm',si=-1,last=null,cfFn=null;
@@ -1159,7 +1305,7 @@ const openSheet=(k,i)=>{
   $('ov').hidden=false;
   (x.free?$('sx'):$('sgo')).focus();
 };
-const close=()=>{$('shr').hidden=true;$('set').hidden=true;$('ov').hidden=true;$('cf').hidden=true;$('pk').hidden=true;$('ps').hidden=true;$('help').hidden=true;if(last&&last.focus)last.focus()};
+const close=()=>{$('imp').hidden=true;$('shr').hidden=true;$('set').hidden=true;$('ov').hidden=true;$('cf').hidden=true;$('pk').hidden=true;$('ps').hidden=true;$('help').hidden=true;if(last&&last.focus)last.focus()};
 const ask=(title,text,yes,fn,from)=>{last=from;cfFn=fn;$('cft').textContent=title;$('cfd').textContent=text;$('cfy').textContent=yes;$('cf').hidden=false;$('cfn').focus()};
 let celT=0;
 const celebrate=(n,all,done)=>{
@@ -1205,6 +1351,11 @@ $('wm-new').addEventListener('click',e=>{
 $('wm-copy').addEventListener('click',e=>openShare('wm',e.currentTarget));
 
 $('days').addEventListener('click',e=>{const b=e.target.closest('.day');if(b&&!b.disabled){sel=+b.dataset.i;renderD(false)}});
+$('ad-mix').addEventListener('click',e=>{
+  const r=recA(),n=r.cells.filter(id=>id!=='free'&&r.marks[id]).length;
+  ask('Werbe-Karte neu mischen?',n?`Deine ${n} Haken auf der heutigen Werbe-Karte sind dann weg.`:'Du bekommst eine frisch gemischte Werbe-Karte.','Ja, neu mischen',()=>{const r2=recA(),k=DAYS[cur].k;r2.mix=(r2.mix||0)+1;r2.cells=makeAd(k,r2.mix);r2.marks={};sv(KA,A);renderAd();toast('Frisch gemischt – viel Spaß in der Werbepause!')},e.currentTarget);
+});
+$('ad-copy').addEventListener('click',e=>openShare('ad',e.currentTarget));
 $('day-mix').addEventListener('click',e=>{
   const r=rec(sel),n=r.cells.filter(id=>id!=='free'&&r.marks[id]).length;
   ask('Karte neu mischen?',n?`Deine ${n} Haken auf dieser Tageskarte sind dann weg.`:'Du bekommst für diesen Spieltag eine frisch gemischte Karte.','Ja, neu mischen',()=>{const day=DAYS[sel],r2=rec(sel);r2.mix=(r2.mix||0)+1;r2.cells=makeCells(day,r2.mix);r2.marks={};sv(KD,D);renderD(false);toast('Frisch gemischt – viel Glück!')},e.currentTarget);
@@ -1298,12 +1449,12 @@ $('al-copy').addEventListener('click',()=>{const{got,gd,dmd}=alCount();copy(`Mei
 const FC="'Bingo Cond',sans-serif",FT="'Bingo Text',sans-serif";
 const rrect=(g,x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()};
 const fitText=(g,t,x,y,w,h,col,free)=>{
-  const toks=[];for(const wd of t.split(/\s+/)){wd.replace(/-/g,'-\n').split('\n').filter(Boolean).forEach((p,i)=>toks.push({s:p,sp:i===0}))}
+  const toks=[];for(const wd of t.split(/\s+/)){let first=true;for(const hp of wd.replace(/-/g,'-\n').split('\n').filter(Boolean)){hp.split('\u00AD').forEach((p,i)=>{if(p)toks.push({s:p,sp:first&&i===0,sh:i>0});first=false})}}
   let best=null;
   for(let fs=Math.round(w*0.24);fs>=14;fs-=2){
     g.font=`${free?'800 italic':'600'} ${fs}px ${FC}`;
     const lines=[];let cur='',ok=true;
-    for(const tk of toks){if(g.measureText(tk.s).width>w){ok=false;break}const tst=cur?cur+(tk.sp?' ':'')+tk.s:tk.s;if(g.measureText(tst).width<=w)cur=tst;else{lines.push(cur);cur=tk.s}}
+    for(const tk of toks){if(g.measureText(tk.s+(tk.sh?'-':'')).width>w){ok=false;break}const tst=cur?cur+(tk.sp?' ':'')+tk.s:tk.s;if(g.measureText(tst).width<=w)cur=tst;else{lines.push(cur+(tk.sh?'-':''));cur=tk.s}}
     if(cur)lines.push(cur);
     best={fs,lines};
     if(ok&&lines.length*fs*1.08<=h)break;
@@ -1318,6 +1469,7 @@ const shareData=k=>{
   let title,sub,text;
   if(k==='wm'){title='Ganze WM';sub=`Karte #${W.seed}${nm}`;text=`Darts-WM-Bingo${W.name?' von '+W.name:''} (Karte #${W.seed}): ${hits}/24 Felder, ${res}`}
   else if(k==='day'){const d=DAYS[sel];title=`Spieltag ${d.i+1}`;sub=`${wd(d.k)} ${dm(d.k)} · ${d.r}${nm}`;text=`Darts-WM Spieltag-Bingo${W.name?' von '+W.name:''}, ${wd(d.k)} ${dm(d.k)} (${d.r}): ${hits}/24 Felder, ${res}`}
+  else if(k==='ad'){const d=DAYS[cur];title='Werbe-Bingo';sub=`${wd(d.k)} ${dm(d.k)} · ${d.r}${nm}`;text=`Darts-WM Werbe-Bingo${W.name?' von '+W.name:''}, ${wd(d.k)} ${dm(d.k)}: ${hits}/24 Felder, ${res}`}
   else{const m=X.cur;title=`${m.a} vs. ${m.b}`;sub=`Match-Bingo${nm}`;text=`Darts-WM Match-Bingo${W.name?' von '+W.name:''}, ${m.a} vs. ${m.b}: ${hits}/16 Felder, ${res}`}
   return{it,n:md.size,inL,hits,total,w:w.length,all,title,sub,text};
 };
@@ -1339,7 +1491,7 @@ const drawShare=async k=>{
     g.fillStyle=ln?'#1f8f4f':x.free?'#1c1c1c':x.on?acc:'#efe4cc';rrect(g,cx,cy,cell,cell,14);g.fill();
     if(x.free&&!ln){g.strokeStyle=acc;g.lineWidth=4;rrect(g,cx+2,cy+2,cell-4,cell-4,12);g.stroke()}
     g.fillStyle=(x.on||ln)?'#ffffff':acc;for(let d=0;d<x.t;d++){g.beginPath();g.arc(cx+18+d*14,cy+18,5,0,7);g.fill()}
-    fitText(g,x.plain,cx+8,cy+28,cell-16,cell-36,(x.on||ln||x.free)?'#ffffff':'#191919',x.free);
+    fitText(g,x.raw||x.plain,cx+8,cy+28,cell-16,cell-36,(x.on||ln||x.free)?'#ffffff':'#191919',x.free);
   });
   const fy=gy+gw+78;
   g.fillStyle='#f3ead6';g.font=`800 66px ${FC}`;g.fillText(`${s.hits}/${s.total}`,110,fy);
@@ -1380,11 +1532,11 @@ $('shr').addEventListener('click',e=>{if(e.target===$('shr'))close()});
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude|anthropic/.test(location.hostname))window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}catch(e){}
 
 /* ---------- Navigation ---------- */
-const H2K={heute:'home',wm:'wm',spieltag:'day',match:'match',album:'album'};
-const K2H={home:'heute',wm:'wm',day:'spieltag',match:'match',album:'album'};
+const H2K={heute:'home',wm:'wm',spieltag:'day',match:'match',werbung:'ad',album:'album'};
+const K2H={home:'heute',wm:'wm',day:'spieltag',match:'match',ad:'werbung',album:'album'};
 const show=(k,scroll)=>{
   const changed=k!==tab;tab=k;
-  for(const x of ['home','wm','day','match','album']){$('p-'+x).hidden=x!==k;const b=$('t-'+x);b.classList.toggle('sel',x===k);if(x===k)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
+  for(const x of ['home','wm','day','match','ad','album']){$('p-'+x).hidden=x!==k;const b=$('t-'+x);b.classList.toggle('sel',x===k);if(x===k)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
   renderTab(k,scroll);
   if(changed)window.scrollTo(0,0);
 };
@@ -1396,6 +1548,7 @@ const openHelp=(sec,from)=>{last=from;$('help').hidden=false;const h=sec&&$('hel
 $('qbtn').addEventListener('click',e=>openHelp(tab,e.currentTarget));
 document.addEventListener('click',e=>{const b=e.target.closest('[data-help]');if(b)openHelp(b.dataset.help,b)});
 $('hx').addEventListener('click',close);
+$('help-imp').addEventListener('click',()=>openImp($('qbtn')));
 $('help').addEventListener('click',e=>{if(e.target===$('help'))close()});
 
 /* ---------- Einstellungen ---------- */
@@ -1409,7 +1562,7 @@ $('set').addEventListener('click',e=>{
   ST[b.closest('.opt').dataset.k]=b.dataset.v;sv(KS,ST);applySet();drawSet();
 });
 const freshAll=()=>{locate();sel=cur;$('name').value=W.name||'';$('album').innerHTML='';$('plan').innerHTML='';tSt=null;checkTasks(true);renderTab(tab,true)};
-const mkCode=()=>'DWB1:'+btoa(unescape(encodeURIComponent(JSON.stringify({wm:W,day:D,match:X}))));
+const mkCode=()=>'DWB1:'+btoa(unescape(encodeURIComponent(JSON.stringify({wm:W,day:D,match:X,ad:A}))));
 const bkMsg=(t,ok)=>{const m=$('bk-msg');m.textContent=t;m.className='bkmsg '+(ok?'ok':'err')};
 const BKERR={leer:'Füg zuerst einen Code ein oder tipp auf „Datei laden“.',kaputt:'Der Code ist unvollständig. Kopier ihn noch mal komplett oder nimm „Als Datei sichern“.',fremd:'Das ist kein Sicherungscode von diesem Bingo.'};
 const parseCode=t=>{
@@ -1420,7 +1573,7 @@ const parseCode=t=>{
   return{d};
 };
 const loadState=(d,from)=>ask('Spielstand laden?','Dein jetziger Stand auf diesem Gerät wird durch die Sicherung ersetzt.','Ja, laden',()=>{
-  W=d.wm;D=d.day;X=d.match;if(!X.win||typeof X.win!=='object')X.win={};if(!X.alb||typeof X.alb!=='object')X.alb={};
+  W=d.wm;D=d.day;X=d.match;if(okA(d.ad)){A=d.ad;sv(KA,A)}if(!X.win||typeof X.win!=='object')X.win={};if(!X.alb||typeof X.alb!=='object')X.alb={};
   sv(KW,W);sv(KD,D);sv(KM,X);$('bk-in').value='';bkMsg('',true);freshAll();toast('Spielstand geladen.',true);
 },from);
 $('bk-copy').addEventListener('click',async()=>{
@@ -1447,12 +1600,25 @@ $('bk-up').addEventListener('change',e=>{
 });
 $('reset').addEventListener('click',e=>{
   ask('Alles zurücksetzen?','Alle Karten, Haken, Tipps, Sterne und dein Album auf diesem Gerät werden gelöscht. Das lässt sich nicht rückgängig machen.','Ja, alles löschen',()=>{
-    const nm=W.name;W=newW(nm);D={v:1,salt:Math.floor(Math.random()*1e9),days:{}};
+    const nm=W.name;W=newW(nm);D={v:1,salt:Math.floor(Math.random()*1e9),days:{}};A={v:1,salt:Math.floor(Math.random()*1e9),days:{}};sv(KA,A);
     const nx=SCHED.find(m=>m.rd===1&&m.t+SLOT>Date.now());
     X={v:1,cur:nx?Object.assign(newMatch(nx.a,nx.b),{mid:nx.id}):newMatch('',''),past:[],win:{},alb:{}};
     sv(KW,W);sv(KD,D);sv(KM,X);freshAll();toast('Alles zurückgesetzt. Viel Glück!',true);
   },e.currentTarget);
 });
+
+/* ---------- Impressum ---------- */
+const openImp=from=>{
+  close();last=from;
+  const gh=/github\.io$/.test(location.hostname);
+  $('imp-host').innerHTML=gh?'<b>Hosting:</b> Die Seite liegt bei GitHub Pages (GitHub, Inc., USA). Beim Aufruf verarbeitet GitHub technisch notwendige Zugriffsdaten wie IP-Adresse, Zeitpunkt und Browser, um die Seite auszuliefern und abzusichern. Mehr dazu in der <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.':inClaude?'<b>Hosting:</b> Diese Version liegt bei Claude (Anthropic). Beim Aufruf verarbeitet der Anbieter technisch notwendige Zugriffsdaten, um die Seite auszuliefern.':'<b>Hosting:</b> Beim Aufruf verarbeitet der Anbieter, auf dessen Server die Seite liegt, technisch notwendige Zugriffsdaten wie die IP-Adresse, um die Seite auszuliefern.';
+  $('imp').hidden=false;$('imp').querySelector('.sh').scrollTop=0;$('imp-x').focus({preventScroll:true});
+};
+$('imp-open').addEventListener('click',e=>openImp(e.currentTarget));
+$('set-imp').addEventListener('click',()=>openImp($('sbtn')));
+$('imp-x').addEventListener('click',close);
+$('imp').addEventListener('click',e=>{if(e.target===$('imp'))close()});
+window.addEventListener('hashchange',()=>{if(location.hash==='#impressum')openImp(null)});
 
 /* ---------- Dartboard ---------- */
 const drawBoard=()=>{
@@ -1473,11 +1639,139 @@ const drawBoard=()=>{
   $('board').innerHTML=h;
 };
 
+/* ---------- Konto und Abgleich (optional, über Supabase) ---------- */
+const SB_URL='https://mllpflqdtktyayouknsn.supabase.co';   // Projekt-URL aus Supabase, z. B. https://abcd1234.supabase.co
+const SB_KEY='sb_publishable_LYLfUf4Kwvs7YSAJDAmuGA_TFTjK7TW';   // öffentlicher Schlüssel („anon public“) aus Supabase
+const ONHOST=!/claude|anthropic/.test(location.hostname);
+const SYNC_ON=!!(SB_URL&&SB_KEY)&&ONHOST;
+const KL='darts-wm-login',KB='darts-wm-sync-base';
+let LG=ld(KL,d=>!!d&&!!d.token)||null;
+let pulled=false,syncT=0,pendingKeep=false,justIn=false,linkErr='';
+if(SYNC_ON&&/access_token=|error_description=/.test(location.hash)){
+  const hp=new URLSearchParams(location.hash.slice(1)),at=hp.get('access_token');
+  if(at&&hp.get('refresh_token')){
+    let pl={};try{pl=JSON.parse(decodeURIComponent(escape(atob(at.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')))))}catch(e){}
+    if(pl.sub){LG={email:pl.email||'',token:at,refresh:hp.get('refresh_token'),exp:Date.now()+(+hp.get('expires_in')||3600)*1000,uid:pl.sub};try{localStorage.setItem(KL,JSON.stringify(LG));localStorage.removeItem(KB)}catch(e){}justIn=true}
+  }else linkErr=hp.get('error_description')||'x';
+  history.replaceState(null,'',location.pathname+location.search);
+}
+const cs=o=>JSON.stringify(o,(k,v)=>(v&&typeof v==='object'&&!Array.isArray(v))?Object.keys(v).sort().reduce((a,n)=>(a[n]=v[n],a),{}):v);
+const snap=()=>({wm:W,day:D,match:X,ad:A});
+const ldBase=()=>{try{return localStorage.getItem(KB)}catch(e){return null}};
+const setBase=s=>{try{localStorage.setItem(KB,s)}catch(e){}};
+function syncMark(){if(!SYNC_ON||!LG||!pulled)return;clearTimeout(syncT);syncT=setTimeout(syncPush,2500)}
+async function sbFetch(path,o={}){
+  const h={apikey:SB_KEY,'Content-Type':'application/json',...(o.h||{})};
+  if(LG&&!o.anon)h.Authorization='Bearer '+LG.token;
+  const r=await fetch(SB_URL+path,{method:o.m||'GET',headers:h,body:o.b?JSON.stringify(o.b):undefined});
+  let j=null;try{j=await r.json()}catch(e){}
+  return{ok:r.ok,j};
+}
+async function tokenOk(){
+  if(!LG)throw 0;
+  if(Date.now()<LG.exp-60000)return;
+  const r=await sbFetch('/auth/v1/token?grant_type=refresh_token',{anon:true,m:'POST',b:{refresh_token:LG.refresh}});
+  if(!r.ok||!r.j||!r.j.access_token){if(r.j&&/refresh token/i.test(r.j.error_description||r.j.msg||r.j.message||'')){LG=null;try{localStorage.removeItem(KL);localStorage.removeItem(KB)}catch(e){}pulled=false;drawAcc();toast('Deine Anmeldung ist abgelaufen. Bitte neu anmelden.',true)}throw 0}
+  LG.token=r.j.access_token;LG.refresh=r.j.refresh_token;LG.exp=Date.now()+(r.j.expires_in||3600)*1000;sv(KL,LG);
+}
+const applyCloud=d=>{if(!okW(d.wm)||!okD(d.day)||!okX(d.match))return;W=d.wm;D=d.day;X=d.match;if(okA(d.ad))A=d.ad;if(!X.win||typeof X.win!=='object')X.win={};if(!X.alb||typeof X.alb!=='object')X.alb={};sv(KW,W);sv(KD,D);sv(KM,X);sv(KA,A);freshAll()};
+async function syncPush(){
+  if(!SYNC_ON||!LG||!pulled)return;
+  const s=cs(snap());
+  if(s===ldBase())return;
+  try{
+    await tokenOk();
+    const r=await sbFetch('/rest/v1/saves?on_conflict=user_id',{m:'POST',h:{Prefer:'resolution=merge-duplicates,return=minimal'},b:{user_id:LG.uid,data:JSON.parse(s),updated_at:new Date().toISOString()}});
+    if(!r.ok)throw 0;
+    setBase(s);
+  }catch(e){toast('Abgleich fehlgeschlagen. Er wird beim nächsten Mal erneut versucht.',true)}
+}
+async function syncPull(){
+  if(!SYNC_ON||!LG)return;
+  try{
+    await tokenOk();
+    const r=await sbFetch('/rest/v1/saves?select=data&user_id=eq.'+LG.uid);
+    if(!r.ok||!Array.isArray(r.j))throw 0;
+    const row=r.j[0];
+    pulled=true;
+    const localStr=cs(snap()),base=ldBase();
+    if(!row){await syncPush();return}
+    const cloudStr=cs(row.data);
+    if(cloudStr===localStr){setBase(localStr);return}
+    if(base===cloudStr){await syncPush();return}
+    if(base===localStr){applyCloud(row.data);setBase(cloudStr);toast('Neuer Stand aus der Cloud geladen.',true);return}
+    pendingKeep=true;
+    ask('Zwei verschiedene Stände','Auf diesem Gerät und in der Cloud gibt es unterschiedliche Stände. Entweder lädst du den Cloud-Stand, oder du behältst diesen Stand und überschreibst die Cloud.','Cloud-Stand laden',()=>{pendingKeep=false;applyCloud(row.data);setBase(cloudStr);toast('Stand aus der Cloud geladen.',true)});
+    $('cfn').textContent='Dieses Gerät behalten';
+  }catch(e){}
+}
+$('cfn').addEventListener('click',()=>{$('cfn').textContent='Abbrechen';if(pendingKeep){pendingKeep=false;syncPush()}});
+function logout(){
+  LG=null;try{localStorage.removeItem(KL);localStorage.removeItem(KB)}catch(e){}
+  pulled=false;clearTimeout(syncT);drawAcc();toast('Abgemeldet. Dein Stand bleibt auf diesem Gerät.',true);
+}
+async function cloudDelete(){
+  try{await tokenOk();const r=await sbFetch('/rest/v1/saves?user_id=eq.'+LG.uid,{m:'DELETE',h:{Prefer:'return=minimal'}});if(!r.ok)throw 0;return true}
+  catch(e){toast('Löschen hat nicht geklappt. Bitte später erneut versuchen.',true);return false}
+}
+function drawAcc(){
+  const el=$('acct');
+  if(!SYNC_ON){el.innerHTML='<p class="sl">'+(ONHOST?'Der Konto-Abgleich ist in dieser Version noch nicht eingerichtet.':'Konto und Abgleich gibt es in der Version auf deiner GitHub-Seite.')+'</p>';return}
+  if(!LG){el.innerHTML='<p>Mit Konto hast du deinen Spielstand auf allen Geräten gleich. Du bekommst einen Anmelde-Link per E-Mail, ein Passwort brauchst du nicht.</p><div class="row" style="margin-top:0"><button class="btn red" id="acc-in" type="button">Mit E-Mail anmelden</button></div>';return}
+  el.innerHTML='<p>Angemeldet als <b id="acc-mail"></b>. Dein Stand gleicht sich automatisch ab, sobald du online bist.</p><div class="row" style="margin-top:0"><button class="btn red" id="acc-sync" type="button">Jetzt abgleichen</button><button class="btn dark" id="acc-out" type="button">Abmelden</button></div><div class="row"><button class="btn dark" id="acc-tx" type="button">Code für die App</button></div><div class="row"><button class="lnk dk" id="acc-del" type="button">Cloud-Stand löschen</button></div>';
+  $('acc-mail').textContent=LG.email;
+}
+$('acct').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='acc-in')openLogin();
+  else if(b.id==='acc-sync'){toast('Abgleich läuft …',true);syncPull()}
+  else if(b.id==='acc-out')logout();
+  else if(b.id==='acc-tx')openTx();
+  else if(b.id==='acc-del')ask('Cloud-Stand löschen?','Dein Spielstand wird aus der Cloud entfernt. Auf diesem Gerät bleibt er erhalten. Danach bist du abgemeldet.','Ja, löschen',async()=>{if(await cloudDelete())logout()});
+});
+const lgMsg=(t,ok)=>{$('lg-msg').textContent=t;$('lg-msg').style.color=ok?'':'var(--red)'};
+function openLogin(){$('lg-s1').hidden=false;$('lg-s2').hidden=true;lgMsg('');$('lg-mail').value=LG?LG.email:'';$('lg-code').value='';$('lg').hidden=false;$('lg-mail').focus({preventScroll:true})}
+$('lg-send').addEventListener('click',async()=>{
+  const em=$('lg-mail').value.trim();
+  if(!/^\S+@\S+\.\S+$/.test(em)){lgMsg('Bitte eine gültige E-Mail-Adresse eingeben.');return}
+  lgMsg('Link wird gesendet …',true);
+  let r;try{r=await sbFetch('/auth/v1/otp?redirect_to='+encodeURIComponent(location.origin+location.pathname),{anon:true,m:'POST',b:{email:em,create_user:true}})}catch(e){r={ok:false}}
+  if(!r.ok){lgMsg('Das hat nicht geklappt. Bitte in einer Minute nochmal versuchen.');return}
+  $('lg-to').textContent=em;$('lg-s1').hidden=true;$('lg-s2').hidden=false;lgMsg('');
+});
+$('lg-ok').addEventListener('click',async()=>{
+  const code=$('lg-code').value.replace(/\s/g,'');
+  if(!code){lgMsg('Bitte zuerst den Übertragungscode einfügen.');return}
+  lgMsg('Anmeldung läuft …',true);
+  let r;try{r=await sbFetch('/auth/v1/token?grant_type=refresh_token',{anon:true,m:'POST',b:{refresh_token:code}})}catch(e){r={ok:false}}
+  if(!r.ok||!r.j||!r.j.access_token||!r.j.user){lgMsg('Der Code stimmt nicht oder wurde schon benutzt. Hol dir im Browser einen neuen.');return}
+  LG={email:r.j.user.email||'',token:r.j.access_token,refresh:r.j.refresh_token,exp:Date.now()+(r.j.expires_in||3600)*1000,uid:r.j.user.id};
+  sv(KL,LG);try{localStorage.removeItem(KB)}catch(e){}
+  pulled=false;$('lg-code').value='';$('lg').hidden=true;drawAcc();
+  toast('Angemeldet. Dein Stand wird abgeglichen.',true);syncPull();
+});
+$('lg-back').addEventListener('click',()=>{$('lg-s1').hidden=false;$('lg-s2').hidden=true;lgMsg('')});
+function openTx(){if(!LG)return;$('tx-mail').textContent=LG.email;$('tx-code').value=LG.refresh;$('tx-msg').textContent='';$('tx').hidden=false}
+$('tx-copy').addEventListener('click',async()=>{
+  const c=$('tx-code').value;let ok=false;
+  try{await navigator.clipboard.writeText(c);ok=true}catch(e){try{$('tx-code').select();ok=document.execCommand('copy')}catch(e2){}}
+  if(!ok){$('tx-msg').textContent='Kopieren ging nicht. Markiere den Code oben und kopiere ihn von Hand.';return}
+  $('tx').hidden=true;
+  LG=null;try{localStorage.removeItem(KL);localStorage.removeItem(KB)}catch(e){}pulled=false;clearTimeout(syncT);drawAcc();
+  toast('Code kopiert. Füge ihn jetzt in der App ein. Dieser Browser ist abgemeldet.',true);
+});
+$('tx-x').addEventListener('click',()=>{$('tx').hidden=true});
+$('lg-x').addEventListener('click',()=>{$('lg').hidden=true});
+$('lg').addEventListener('click',e=>{if(e.target===$('lg'))$('lg').hidden=true});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&SYNC_ON&&LG)syncPull()});
+drawAcc();
+
 /* ---------- Start ---------- */
 const start=d=>{
   d=d||{};
   W=okW(d.wm)?d.wm:(ld(KW,okW)||newW());
   D=okD(d.day)?d.day:(ld(KD,okD)||{v:1,salt:Math.floor(Math.random()*1e9),days:{}});
+  A=okA(d.ad)?d.ad:(ld(KA,okA)||{v:1,salt:Math.floor(Math.random()*1e9),days:{}});sv(KA,A);
   X=okX(d.match)?d.match:ld(KM,okX);
   if(!X){const nx=SCHED.find(m=>m.rd===1&&m.t+SLOT>Date.now());X={v:1,cur:nx?Object.assign(newMatch(nx.a,nx.b),{mid:nx.id}):newMatch('',''),past:[]}}
   if(!X.win||typeof X.win!=='object')X.win={};
@@ -1489,10 +1783,15 @@ const start=d=>{
   drawBoard();
   const hk=H2K[location.hash.slice(1)];
   if(d.set&&typeof d.set==='object'){ST=Object.assign({},SDEF,d.set);applySet()}
-  show(hk||(['home','wm','day','match','album'].includes(d.tab)?d.tab:(['home','wm','day','match','album'].includes(ST.start)?ST.start:'home')),true);
+  const TABS=['home','wm','day','match','ad','album'];
+  show(hk||(TABS.includes(d.tab)?d.tab:(TABS.includes(ST.start)?ST.start:'home')),true);
+  if(SYNC_ON&&LG)syncPull();
+  if(justIn)setTimeout(openTx,300);
+  if(linkErr)toast('Der Anmelde-Link ist abgelaufen oder ungültig. Bitte einen neuen anfordern.',true);
+  if(location.hash==='#impressum')setTimeout(()=>openImp(null),0);
 };
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&D){const old=cur;locate();if(cur!==old){sel=cur;if(tab==='day')renderD(true)}if(tab==='wm')renderW();if(tab==='match'||tab==='home')renderTab(tab,false)}});
-window.claude?.hot?.snapshot?.(()=>({wm:W,day:D,match:X,tab,set:ST}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&D){const old=cur;locate();if(cur!==old){sel=cur;if(tab==='day')renderD(true)}if(tab==='wm')renderW();if(tab==='match'||tab==='home'||tab==='ad')renderTab(tab,false)}});
+window.claude?.hot?.snapshot?.(()=>({wm:W,day:D,match:X,ad:A,tab,set:ST}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
