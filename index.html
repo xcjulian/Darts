@@ -981,14 +981,14 @@ const R1=[
 ];
 /* 2. Runde: Sieger aus R1-Match Nr. x gegen Sieger aus Nr. y */
 const R2=[
- ['2026-12-20','N',3,9],['2026-12-20','N',1,5],['2026-12-20','N',16,13],['2026-12-20','N',35,14],
- ['2026-12-20','A',11,12],['2026-12-20','A',6,4],['2026-12-20','A',63,7],['2026-12-20','A',22,62],
- ['2026-12-21','N',39,45],['2026-12-21','N',56,42],['2026-12-21','N',36,30],['2026-12-21','N',46,48],
- ['2026-12-21','A',31,29],['2026-12-21','A',15,21],['2026-12-21','A',52,37],['2026-12-21','A',59,33],
- ['2026-12-22','N',19,51],['2026-12-22','N',26,41],['2026-12-22','N',60,25],['2026-12-22','N',20,24],
- ['2026-12-22','A',23,34],['2026-12-22','A',10,17],['2026-12-22','A',44,18],['2026-12-22','A',43,38],
- ['2026-12-23','N',47,27],['2026-12-23','N',40,49],['2026-12-23','N',28,53],['2026-12-23','N',64,57],
- ['2026-12-23','A',55,54],['2026-12-23','A',50,61],['2026-12-23','A',8,2],['2026-12-23','A',32,58]
+ ['2026-12-20','N',16,13,3],['2026-12-20','N',15,21,14],['2026-12-20','N',6,4,6],['2026-12-20','N',1,5,2],
+ ['2026-12-20','A',35,14,4],['2026-12-20','A',11,12,5],['2026-12-20','A',3,9,1],['2026-12-20','A',46,48,12],
+ ['2026-12-21','N',56,42,10],['2026-12-21','N',59,33,16],['2026-12-21','N',36,30,11],['2026-12-21','N',22,62,8],
+ ['2026-12-21','A',52,37,15],['2026-12-21','A',31,29,13],['2026-12-21','A',39,45,9],['2026-12-21','A',63,7,7],
+ ['2026-12-22','N',26,41,18],['2026-12-22','N',10,17,22],['2026-12-22','N',60,25,19],['2026-12-22','N',44,18,23],
+ ['2026-12-22','A',43,38,24],['2026-12-22','A',20,24,20],['2026-12-22','A',19,51,17],['2026-12-22','A',23,34,21],
+ ['2026-12-23','N',40,49,26],['2026-12-23','N',50,61,30],['2026-12-23','N',47,27,25],['2026-12-23','N',64,57,28],
+ ['2026-12-23','A',8,2,31],['2026-12-23','A',28,53,27],['2026-12-23','A',55,54,29],['2026-12-23','A',32,58,32]
 ];
 const SES={N:[13,30,'Nachmittag ab 13:30'],A:[20,0,'Abend ab 20:00']};
 const SLOT=55*6e4;
@@ -997,7 +997,7 @@ const SCHED=[];
   const cnt={};
   const add=(rd,day,s,o)=>{const q=day+s,k=cnt[q]||0;cnt[q]=k+1;const[y,m,d]=day.split('-').map(Number);SCHED.push(Object.assign(o,{rd,day,s,k,t:new Date(y,m-1,d,SES[s][0],SES[s][1]).getTime()+k*SLOT}))};
   R1.forEach((r,i)=>add(1,r[0],r[1],{id:'r1-'+(i+1),a:r[2],b:r[3]}));
-  R2.forEach((r,i)=>add(2,r[0],r[1],{id:'r2-'+(i+1),pa:r[2],pb:r[3]}));
+  R2.forEach((r,i)=>add(2,r[0],r[1],{id:'r2-'+(r[4]||i+1),pa:r[2],pb:r[3]}));
 }
 const byMid=Object.fromEntries(SCHED.map(m=>[m.id,m]));
 /* Spielerdaten: Setzliste und Quali-Wege laut PDC-Feld (30.11.2026), Länder/Spitznamen/Titel ohne Gewähr */
@@ -1069,7 +1069,10 @@ const who=(m,c)=>c.x?short(c.x==='a'?m.a:m.b):'';
 const mtxt=(m,c,k)=>BM[c.id][k].split('{X}').join(who(m,c));
 const mhtml=(m,c)=>BM[c.id].l.split('{X}').map(esc).join(`<em>${esc(who(m,c))}</em>`);
 const r1p=(n,v)=>R1[n-1][v==='a'?2:3];
-const side=n=>{const w=X.win['r1-'+n];return w==='a'||w==='b'?{name:r1p(n,w),ok:true}:{name:sur(r1p(n,'a'))+' / '+sur(r1p(n,'b')),ok:false}};
+/* Sieger der ersten Runde laut offiziellem Spielplan der zweiten Runde (PDC, 18.12.2026). Eigene Einträge haben Vorrang. */
+const R1W={1:'a',2:'a',3:'a',4:'a',5:'a',6:'b',7:'a',8:'a',9:'b',10:'a',11:'b',12:'a',13:'a',14:'a',15:'a',16:'b',17:'b',18:'a',19:'a',20:'a',21:'b',22:'a',23:'a',24:'a',25:'a',26:'a',27:'a',28:'a',29:'b',30:'b',31:'b',32:'a',33:'b',34:'a',35:'a',36:'b',37:'a',38:'a',39:'a',40:'a',41:'a',42:'a',43:'a',44:'a',45:'a',46:'a',47:'b',48:'a',49:'b',50:'a',51:'b',52:'a',53:'b',54:'a',55:'a',56:'a',57:'b',58:'a',59:'a',60:'a',61:'b',62:'a',63:'a',64:'a'};
+const winOf=n=>{const w=X.win['r1-'+n];return w==='a'||w==='b'?w:R1W[n]||null};
+const side=n=>{const w=winOf(n);return w==='a'||w==='b'?{name:r1p(n,w),ok:true}:{name:sur(r1p(n,'a'))+' / '+sur(r1p(n,'b')),ok:false}};
 const pair=m=>m.rd===1?[{name:m.a,ok:true},{name:m.b,ok:true}]:[side(m.pa),side(m.pb)];
 const hm=t=>new Date(t).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
 const dayWord=t=>{const d=new Date(t),n=new Date(),a=new Date(n.getFullYear(),n.getMonth(),n.getDate()),b=new Date(d.getFullYear(),d.getMonth(),d.getDate()),x=Math.round((b-a)/864e5);return x===0?'Heute':x===1?'Morgen':d.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'numeric'})};
@@ -1291,7 +1294,7 @@ const openPlayer=(n,from)=>{
 };
 
 /* ---------- Sieger-Tipp ---------- */
-const resOf=r=>{if(r.res==='a'||r.res==='b')return r.res;if(r.mid&&/^r1-/.test(r.mid)){const w=X.win[r.mid];if(w==='a'||w==='b')return w}return null};
+const resOf=r=>{if(r.res==='a'||r.res==='b')return r.res;if(r.mid&&/^r1-/.test(r.mid)){const w=winOf(+r.mid.slice(3));if(w)return w}return null};
 const curRec=()=>{const m=X.cur,it=MODES.match.items();return{a:m.a,b:m.b,t:m.t,mid:m.mid||null,tip:m.tip||null,res:m.res||null,hits:it.filter(x=>x.on).length,bingos:wonOf(4,it).length,mk:Object.entries(m.marks).map(([i,ts])=>[ts,BM[m.cells[+i].id].t])}};
 const allRecs=()=>[curRec(),...X.past];
 const tipStats=()=>{let n=0,ok=0;for(const r of allRecs()){const v=resOf(r);if(r.tip&&v){n++;if(r.tip===v)ok++}}return{n,ok}};
@@ -1571,7 +1574,7 @@ const drawPick=()=>{
 };
 const openPick=(m,from)=>{
   last=from;
-  pk={m,a:X.win['r1-'+m.pa]||null,b:X.win['r1-'+m.pb]||null};
+  pk={m,a:winOf(m.pa),b:winOf(m.pb)};
   drawPick();$('pk').hidden=false;
   const f=$('pk').querySelector('.pick button');if(f)f.focus();
 };
@@ -1832,7 +1835,7 @@ const STG=['','','Runde 2','Runde 3','Achtelfinale','Viertelfinale','Halbfinale'
 const STA=['','','R2','R3','AF','VF','HF','F','WM'];
 function stgAuto(n){
   const p=PL.find(x=>x.n===n);if(!p)return 0;let s=0;
-  if(X.win['r1-'+p.i]===p.v)s=2;
+  if(winOf(p.i)===p.v)s=2;
   for(const r of allRecs()){if(!r.mid||!/^r2-/.test(r.mid))continue;const v=resOf(r);if(!v)continue;if(canon(v==='a'?r.a:r.b)===n)s=Math.max(s,3)}
   return s;
 }
