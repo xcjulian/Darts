@@ -278,7 +278,12 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 <section id="p-ad" aria-labelledby="ad-h" hidden>
   <div class="band pg">
     <div class="wrap">
-      <div class="ph"><h2 class="pt" id="ad-h">Werbe-Bingo</h2><button class="hq" type="button" data-help="ad">So geht's</button></div>
+      <div class="ph"><h2 class="pt" id="ad-h">Werbe-Bingo</h2><button class="hq" id="ad-hq" type="button" data-help="ad">So geht's</button></div>
+      <div class="seg s2" id="exseg" role="group" aria-label="Extra-Bingo wählen">
+        <button type="button" class="sel" data-ex="ad" aria-pressed="true">Werbung</button>
+        <button type="button" data-ex="co" aria-pressed="false">Kostüme</button>
+      </div>
+      <div id="ex-ad">
       <p class="lead">Für die Werbepausen im Free-TV. Jeden Spieltag eine neue Karte.</p>
       <div class="days" id="ad-days" role="group" aria-label="Spieltage für das Werbe-Bingo"></div>
       <p class="note" id="ad-note"></p>
@@ -295,6 +300,29 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
       </div>
       <h3 class="vh">Verlauf</h3>
       <ul class="hist" id="ad-hist"></ul>
+      </div>
+      <div id="ex-co" hidden>
+        <p class="lead">Für die verkleideten Fans im Ally Pally. Jeden Spieltag eine neue Karte, jedes Kostüm landet in deinem Album.</p>
+        <div class="days" id="co-days" role="group" aria-label="Spieltage für das Kostüm-Bingo"></div>
+        <p class="note" id="co-note"></p>
+        <div class="stats">
+          <div class="fig"><b id="co-n">0/24</b><span>Kostüme entdeckt</span></div>
+          <div class="fig" id="co-bf"><b id="co-b">0</b><span id="co-bl">Bingos heute</span></div>
+          <div class="fig"><b id="co-tot">0</b><span>Kostüm-Bingos insgesamt</span></div>
+        </div>
+        <div class="grid" id="co-grid" data-k="co" role="group" aria-label="Kostüm-Bingo-Karte"></div>
+        <p class="key"><span class="l1"><i></i><em></em> häufig</span><span class="l2"><i></i><em></em> gelegentlich</span><span class="l3"><i></i><em></em> selten</span><span><b class="sw" style="background:var(--red)"></b> gesehen</span><span><b class="sw" style="background:var(--grn)"></b> Bingo-Reihe</span></p>
+        <div class="acts">
+          <button class="btn red" id="co-copy" type="button">Teilen</button>
+          <button class="btn" id="co-mix" type="button">Karte neu mischen</button>
+        </div>
+        <h3 class="vh">Kostüm-Album</h3>
+        <p class="kah"><b id="co-ac">0 von 0</b> Kostümen gesehen</p>
+        <div class="kbar"><i id="co-abar"></i></div>
+        <div id="co-alb"></div>
+        <h3 class="vh">Verlauf</h3>
+        <ul class="hist" id="co-hist"></ul>
+      </div>
     </div>
   </div>
 </section>
@@ -521,6 +549,8 @@ h2{font-size:30px;font-weight:800;font-style:italic;margin-bottom:10px}
     <p><b>Wetten:</b> Du startest mit 100 Chips. Setz vor dem Match bis zu drei Wetten auf Aussagen. Danach trägst du ein, was eingetreten ist. Ein Gewinn bringt Einsatz mal Quote.</p>
     <h4 id="help-ad">Werbe-Bingo</h4>
     <p>Für die Werbepausen im Free-TV. Jeden Spieltag eine neue Karte mit Arten von Werbung, etwa Autowerbung, Spot mit Weihnachtsmann oder derselbe Spot zweimal in einer Pause. Marken sind bewusst keine dabei.</p>
+    <h4 id="help-co">Kostüm-Bingo</h4>
+    <p>Im Bereich Extras findest du oben den Umschalter zu den Kostümen. Hak ab, welche Verkleidungen du im Publikum entdeckst. Jeden Spieltag gibt es eine neue Karte. Jedes Kostüm, das du einmal gesehen hast, landet in deinem Kostüm-Album. Tipp eine Album-Karte an, um zu sehen, wann du das Kostüm zuerst entdeckt hast.</p>
     <h4 id="help-album">Profil</h4>
     <p><b>Level:</b> Alles, was du machst, bringt Punkte, zum Beispiel Felder, Bingos, Blitzfelder, Tipps, Quiz und Wetten. Damit steigst du vom Kneipenwerfer bis zur Darts-Legende auf. Unten erstellst du deinen WM-Rückblick als Bild.</p>
     <p><b>Erfolge</b> schaltest du automatisch frei. <b>Quiz:</b> Jeden Tag drei neue Fragen.</p>
@@ -597,6 +627,18 @@ h2{font-size:30px;font-weight:800;font-style:italic;margin-bottom:10px}
 </div>
 <style>
 #cf{z-index:12}
+.seg.s2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kah{margin:0 0 6px;color:var(--mut)}
+.kah b{font:800 26px 'Bingo Cond',sans-serif;color:var(--ink)}
+.kbar{height:10px;border-radius:5px;background:var(--s1);overflow:hidden;margin:0 0 14px}
+.kbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--adc),var(--hm));border-radius:5px;transition:width .4s}
+.kg{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px;padding:6px 0 12px}
+.kc{min-height:84px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;padding:10px;border-radius:12px;border:2px dashed var(--edge);background:transparent;color:var(--mut);text-align:left;font:600 14px/1.2 'Bingo Text',sans-serif;hyphens:manual}
+.kc .kn{font:800 italic 17px/1.1 'Bingo Cond',sans-serif;overflow-wrap:anywhere}
+.kc small{font-size:12px}
+.kc.got{border:2px solid transparent;color:#2a1438;background:linear-gradient(150deg,#f3d9ff,#ffd6b8)}
+.kc.got.t2{background:linear-gradient(150deg,#d9e8ff,#e7d4ff)}
+.kc.got.t3{background:linear-gradient(150deg,#ffe58a,#ffb36b);box-shadow:0 4px 14px #ffb36b55}
 .nm.fav{border-color:#d9a514}
 .nm .fs{color:#d9a514;margin-right:5px}
 .favs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
@@ -700,7 +742,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     <button type="button" id="t-wm" data-h="wm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3.2 4M17 6h3a3 3 0 0 1-3.2 4M12 14v4M8 21h8M9.5 18h5"/></svg>WM</button>
     <button type="button" id="t-day" data-h="spieltag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Spieltag</button>
     <button type="button" id="t-match" data-h="match"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg>Match</button>
-    <button type="button" id="t-ad" data-h="werbung"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12.5" rx="2.2"/><path d="M9 21h6M12 18.5V21M9 2.8 12 6l3-3.2"/></svg>Werbung</button>
+    <button type="button" id="t-ad" data-h="extras"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12.5" rx="2.2"/><path d="M9 21h6M12 18.5V21M9 2.8 12 6l3-3.2"/></svg>Extras</button>
     <button type="button" id="t-album" data-h="album"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg>Profil</button>
   </div>
 </nav>
@@ -1369,7 +1411,8 @@ const renderHome=()=>{
     tile('album','Album',got+'/128',gd?`${gd} Gold`:'Spieler gesammelt',gd>0)+
     (()=>{const z=quizToday(),n=z&&z.a.every(a=>a!=null)?z.q.filter((q,i)=>z.a[i]===q.c).length:null;return tile('quiz','Tagesquiz',n==null?'3 Fragen':n+'/3',n==null?'heute noch offen':'richtig beantwortet',n===3)})()+
     tile('tipps','Sieger-Tipps',tq.n?tq.ok+'/'+tq.n:'–',tq.n?'richtig getippt':'noch keine Tipps',false)+
-    (()=>{const r=recA(cur),h=r.cells.filter(id=>id!=='free'&&r.marks[id]).length,b=adBingos(r);return tile('werbung','Werbe-Bingo heute',h+'/24',b?`${b} ${b===1?'Bingo':'Bingos'}`:'für die Werbepausen',b>0)})();
+    (()=>{const r=recA(cur),h=r.cells.filter(id=>id!=='free'&&r.marks[id]).length,b=adBingos(r);return tile('werbung','Werbe-Bingo heute',h+'/24',b?`${b} ${b===1?'Bingo':'Bingos'}`:'für die Werbepausen',b>0)})()+
+    (()=>{const sn=coSeen(),all=coActive(),g=all.filter(p=>sn[p.id]).length;return tile('kostueme','Kostüm-Album',g+'/'+all.length,g?'Kostüme gesehen':'im Ally Pally',g>0)})();
   renderLvlBits();topSub();
 };
 const topSub=()=>{const d=DAYS[cur],today=d.k===todayKey();$('top-sub').textContent=dstate==='over'?'WM vorbei':today?`Heute: Spieltag ${d.i+1} · ${d.r}`:`Nächster Spieltag: ${wd(d.k)} ${dm(d.k)}`};
@@ -1466,7 +1509,7 @@ const renderAd=scroll=>{
   $('ad-tot').textContent=tot;
   renderAdHist();
 };
-const renderTab=(k,scroll)=>{if(k==='home')renderHome();else if(k==='wm')renderW();else if(k==='day')renderD(scroll);else if(k==='match')renderM();else if(k==='ad')renderAd();else renderProfile()};
+const renderTab=(k,scroll)=>{if(k==='home')renderHome();else if(k==='wm')renderW();else if(k==='day')renderD(scroll);else if(k==='match')renderM();else if(k==='ad'||k==='co'){if(location.hash==='#kostueme'&&exv!=='co')setEx('co',1);else if(location.hash==='#werbung'&&exv!=='ad')setEx('ad',1);if(exv==='co')renderCo(scroll);else renderAd()}else renderProfile()};
 
 /* ---------- Dialoge ---------- */
 let sk='wm',si=-1,last=null,cfFn=null;
@@ -1655,6 +1698,7 @@ const shareData=k=>{
   if(k==='wm'){title='Ganze WM';sub=`Karte #${W.seed}${nm}`;text=`Darts-WM-Bingo${W.name?' von '+W.name:''} (Karte #${W.seed}): ${hits}/24 Felder, ${res}`}
   else if(k==='day'){const d=DAYS[sel];title=`Spieltag ${d.i+1}`;sub=`${wd(d.k)} ${dm(d.k)} · ${d.r}${nm}`;text=`Darts-WM Spieltag-Bingo${W.name?' von '+W.name:''}, ${wd(d.k)} ${dm(d.k)} (${d.r}): ${hits}/24 Felder, ${res}`}
   else if(k==='ad'){const d=DAYS[adI()];title='Werbe-Bingo';sub=`${wd(d.k)} ${dm(d.k)} · ${d.r}${nm}`;text=`Darts-WM Werbe-Bingo${W.name?' von '+W.name:''}, ${wd(d.k)} ${dm(d.k)}: ${hits}/24 Felder, ${res}`}
+  else if(k==='co'){const d=DAYS[coI()];title='Kostüm-Bingo';sub=`${wd(d.k)} ${dm(d.k)} · ${d.r}${nm}`;text=`Darts-WM Kostüm-Bingo${W.name?' von '+W.name:''}, ${wd(d.k)} ${dm(d.k)}: ${hits}/24 Kostüme, ${res}`}
   else{const m=X.cur;title=`${m.a} vs. ${m.b}`;sub=`Match-Bingo${nm}`;text=`Darts-WM Match-Bingo${W.name?' von '+W.name:''}, ${m.a} vs. ${m.b}: ${hits}/16 Felder, ${res}`}
   return{it,n:md.size,inL,hits,total,w:w.length,all,title,sub,text};
 };
@@ -1717,8 +1761,8 @@ $('shr').addEventListener('click',e=>{if(e.target===$('shr'))close()});
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude|anthropic/.test(location.hostname))window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}catch(e){}
 
 /* ---------- Navigation ---------- */
-const H2K={heute:'home',wm:'wm',spieltag:'day',match:'match',werbung:'ad',album:'album',profil:'album',quiz:'album'};
-const K2H={home:'heute',wm:'wm',day:'spieltag',match:'match',ad:'werbung',album:'album'};
+const H2K={heute:'home',wm:'wm',spieltag:'day',match:'match',werbung:'ad',kostueme:'ad',extras:'ad',album:'album',profil:'album',quiz:'album'};
+const K2H={home:'heute',wm:'wm',day:'spieltag',match:'match',ad:'extras',album:'album'};
 const show=(k,scroll)=>{
   const changed=k!==tab;tab=k;document.body.dataset.sec=k;
   for(const x of ['home','wm','day','match','ad','album']){$('p-'+x).hidden=x!==k;const b=$('t-'+x);b.classList.toggle('sel',x===k);if(x===k)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
@@ -1728,7 +1772,7 @@ const show=(k,scroll)=>{
 const go=k=>{try{if(location.hash!=='#'+K2H[k])location.hash=K2H[k]}catch(err){}if(k!==tab)show(k,true)};
 document.querySelector('.bnav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=H2K[b.dataset.h];if(k===tab){window.scrollTo({top:0,behavior:'smooth'});return}go(k)});
 window.addEventListener('hashchange',()=>{const k=H2K[location.hash.slice(1)];if(k&&k!==tab)show(k,true)});
-$('tiles').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b)return;const g=b.dataset.go;if(g==='tipps'){go('match');setMv('hist')}else if(g==='quiz'){go('album');setPv('quiz')}else if(g==='album'){go('album');setPv('alb')}else go(H2K[g])});
+$('tiles').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b)return;const g=b.dataset.go;if(g==='tipps'){go('match');setMv('hist')}else if(g==='quiz'){go('album');setPv('quiz')}else if(g==='kostueme'){setEx('co',1);go('ad')}else if(g==='werbung'){setEx('ad',1);go('ad')}else if(g==='album'){go('album');setPv('alb')}else go(H2K[g])});
 const openHelp=(sec,from)=>{last=from;$('help').hidden=false;const h=sec&&$('help-'+sec);const sh=$('help').querySelector('.sh');sh.scrollTop=0;if(h)sh.scrollTop=h.getBoundingClientRect().top-sh.getBoundingClientRect().top-12;$('hx').focus({preventScroll:true})};
 $('qbtn').addEventListener('click',e=>openHelp(tab,e.currentTarget));
 document.addEventListener('click',e=>{const b=e.target.closest('[data-help]');if(b)openHelp(b.dataset.help,b)});
@@ -1746,7 +1790,7 @@ $('set').addEventListener('click',e=>{
   const b=e.target.closest('.opt button');if(!b)return;
   ST[b.closest('.opt').dataset.k]=b.dataset.v;sv(KS,ST);applySet();drawSet();if(tab==='match')renderM();
 });
-const freshAll=()=>{locate();sel=cur;asel=cur;$('name').value=W.name||'';$('album').innerHTML='';$('plan').innerHTML='';tSt=null;checkTasks(true);renderTab(tab,true)};
+const freshAll=()=>{locate();sel=cur;asel=cur;csel=cur;$('name').value=W.name||'';$('album').innerHTML='';$('plan').innerHTML='';tSt=null;checkTasks(true);renderTab(tab,true)};
 const mkCode=()=>'DWB1:'+btoa(unescape(encodeURIComponent(JSON.stringify({wm:W,day:D,match:X,ad:A}))));
 const bkMsg=(t,ok)=>{const m=$('bk-msg');m.textContent=t;m.className='bkmsg '+(ok?'ok':'err')};
 const BKERR={leer:'Füg zuerst einen Code ein oder tipp auf „Datei laden“.',kaputt:'Der Code ist unvollständig. Kopier ihn noch mal komplett oder nimm „Als Datei sichern“.',fremd:'Das ist kein Sicherungscode von diesem Bingo.'};
@@ -1961,6 +2005,8 @@ function calcStats(){
   S.blitzW=(X.cur.bz&&+X.cur.bz.w||0)+X.past.reduce((s,x)=>s+(x.bz?+x.bz[0]||0:0),0);
   S.tipsOk=tipStats().ok;
   for(const d of DAYS){const r=A.days[d.k];if(!okRecA(r))continue;const h=r.cells.filter(id=>id!=='free'&&r.marks[id]).length;S.marks+=h;mp+=h;const b=adBingos(r);S.adB+=b;if(h===24)S.blackouts++;dayMarks[d.k]=(dayMarks[d.k]||0)+h}
+  S.coMarks=0;S.coB=0;for(const r of Object.values(coDays())){if(!okRecC(r))continue;for(const id of Object.keys(r.marks))if(BC[id]&&id!=='free'){S.coMarks++;mp+=TP[BC[id].t]||1}const b=coBingos(r);S.coB+=b;if(r.cells.every(id=>id==='free'||r.marks[id]))S.blackouts++}
+  {const sn=coSeen();S.coGot=coActive().filter(p=>sn[p.id]).length}S.marks+=S.coMarks;
   const ac=alCount();S.album=ac.got;S.gold=ac.gd;S.diamond=ac.dmd;
   for(const p of PL){if(!X.alb[p.n])continue;const s=stgOf(p.n);if(s>=4)S.rare++;if(s>=8)S.champ++}
   const q=quizStats();S.quizOk=q.ok;S.quizDays=q.days;S.quizPerfect=q.perfect;
@@ -1968,7 +2014,7 @@ function calcStats(){
   let bk=null;for(const[k,v]of Object.entries(dayMarks))if(v&&(!bk||v>dayMarks[bk]))bk=k;S.best=bk?{k:bk,n:dayMarks[bk]}:null;
   let fv=null;for(const[k,v]of Object.entries(cnt))if(!fv||v>cnt[fv])fv=k;S.fav=fv?{l:fv,n:cnt[fv]}:null;
   const achN=Object.keys(XO('ach')).length;
-  S.parts=[['Abgehakte Felder',mp],['Bingos',S.bingos*10+S.adB*5],['Blackouts',S.blackouts*40],['Blitzfelder',S.blitzW*5],['Richtige Tipps',S.tipsOk*8],['Quiz',S.quizOk*3],['Gewonnene Wetten',S.betsWon*6],['Erfolge',achN*15]];
+  S.parts=[['Abgehakte Felder',mp],['Bingos',S.bingos*10+S.adB*5+S.coB*5],['Kostüm-Album',S.coGot*3],['Blackouts',S.blackouts*40],['Blitzfelder',S.blitzW*5],['Richtige Tipps',S.tipsOk*8],['Quiz',S.quizOk*3],['Gewonnene Wetten',S.betsWon*6],['Erfolge',achN*15]];
   S.pts=S.parts.reduce((s,p)=>s+p[1],0);
   return S;
 }
@@ -1996,7 +2042,10 @@ const ACH=[
  ['a19','Zocker','Deine erste Wette gewonnen','betsWon',1],
  ['a20','Großer Coup','100 Chips mit einer Wette gewinnen','betBig',100],
  ['a21','Werbeprofi','Ein Werbe-Bingo','adB',1],
- ['a22','Weltmeister-Karte','Sammle den Weltmeister','champ',1]
+ ['a22','Weltmeister-Karte','Sammle den Weltmeister','champ',1],
+ ['a23','Kostümparty','10 Kostüme im Album','coGot',10],
+ ['a24','Verkleidungsprofi','40 Kostüme im Album','coGot',40],
+ ['a25','Kostüm-Bingo','Ein Bingo auf der Kostüm-Karte','coB',1]
 ];
 let achT=0,lastLvl=null;
 function achSoon(){clearTimeout(achT);achT=setTimeout(()=>checkAch(false),500)}
@@ -2044,15 +2093,138 @@ async function drawRecap(){
   g.fillStyle='#22c47a';rrect(g,90,220,900,170,26);g.fill();
   g.fillStyle='#fff';g.font=`600 30px ${FT}`;g.fillText('Level '+lv.n,130,282);g.font=`800 italic 62px ${FC}`;g.fillText(lv.name,130,352);
   g.textAlign='right';g.font=`800 72px ${FC}`;g.fillText(String(S.pts),950,320);g.font=`600 28px ${FT}`;g.fillText('Punkte',950,358);g.textAlign='left';
-  const box=[[String(S.bingos),'Bingos','#ef4444'],[String(S.marks),'Felder abgehakt','#3d8bfd'],[String(S.matches),'Matches gespielt','#ff8a3d'],[String(S.blitzW),'Blitzfelder','#f2b53a'],[String(S.tipsOk),'Tipps richtig','#a35cf0'],[S.album+'/128','Spieler im Album','#22c47a'],[String(S.quizOk),'Quiz richtig','#3d8bfd'],[Object.keys(XO('ach')).length+'/'+ACH.length,'Erfolge','#f2b53a'],[String(chips()),'Chips','#ef4444']];
+  const box=[[String(S.bingos),'Bingos','#ef4444'],[String(S.marks),'Felder abgehakt','#3d8bfd'],[String(S.matches),'Matches gespielt','#ff8a3d'],[String(S.blitzW),'Blitzfelder','#f2b53a'],[String(S.tipsOk),'Tipps richtig','#a35cf0'],[S.album+'/128','Spieler im Album','#22c47a'],[String(S.quizOk),'Quiz richtig','#3d8bfd'],[Object.keys(XO('ach')).length+'/'+ACH.length,'Erfolge','#f2b53a'],[S.coGot+'/'+coActive().length,'Kostüme gesehen','#ef4444']];
   box.forEach((b,i)=>{const x=90+(i%3)*305,y=430+Math.floor(i/3)*190;g.fillStyle='#1f1f1f';rrect(g,x,y,290,170,22);g.fill();g.fillStyle=b[2];g.fillRect(x,y+20,8,130);
     g.fillStyle='#f3ead6';let fs=72;g.font=`800 ${fs}px ${FC}`;while(g.measureText(b[0]).width>240&&fs>40){fs-=4;g.font=`800 ${fs}px ${FC}`}g.fillText(b[0],x+30,y+92);g.fillStyle='#b8ad97';g.font=`400 26px ${FT}`;g.fillText(b[1],x+30,y+138)});
   let y=1030;g.fillStyle='#f3ead6';g.font=`600 30px ${FT}`;
   if(S.fav){g.fillStyle='#b8ad97';g.fillText('Lieblingsfeld',90,y);g.fillStyle='#f3ead6';g.font=`800 italic 44px ${FC}`;let t=S.fav.l;while(g.measureText(t).width>900&&t.length>4)t=t.slice(0,-2);g.fillText(t+(t!==S.fav.l?'…':''),90,y+50);y+=110;g.font=`600 30px ${FT}`}
   if(S.best){g.fillStyle='#b8ad97';g.fillText('Bester Spieltag',90,y);g.fillStyle='#f3ead6';g.font=`800 italic 44px ${FC}`;g.fillText(`${lng(S.best.k)} · ${S.best.n} Felder`,90,y+50)}
-  const text=`Mein Darts-WM-Rückblick${W.name?' von '+W.name:''}: Level ${lv.n} (${lv.name}), ${S.pts} Punkte, ${S.bingos} Bingos, ${S.album}/128 Spieler im Album.`;
+  const text=`Mein Darts-WM-Rückblick${W.name?' von '+W.name:''}: Level ${lv.n} (${lv.name}), ${S.pts} Punkte, ${S.bingos} Bingos, ${S.album}/128 Spieler und ${S.coGot} Kostüme im Album.`;
   return new Promise(res=>cv.toBlob(b=>res({blob:b,text}),'image/png'));
 }
+
+
+/* ---------- Kostüm-Bingo (liegt im Werbe-Stand A unter A.kd, wird mit abgeglichen) ---------- */
+const PC=[
+ {id:'k1',t:1,l:'Weih'+SH+'nachts'+SH+'mann',d:'Ein Fan im roten Mantel mit weißem Bart.'},
+ {id:'k2',t:1,l:'Weih'+SH+'nachts'+SH+'elf',d:'Grün-rotes Elfen-Kostüm, gern mit spitzen Ohren und Glöckchen.'},
+ {id:'k3',t:1,l:'Rentier',d:'Ein Rentier-Kostüm oder zumindest ein Geweih auf dem Kopf.'},
+ {id:'k4',t:1,l:'Weih'+SH+'nachts'+SH+'pulli',d:'Ein kitschiger Weihnachtspullover, je schriller, desto besser.'},
+ {id:'k5',t:1,l:'Superheld',d:'Ein Fan im Superhelden-Kostüm mit Umhang oder Maske.'},
+ {id:'k6',t:1,l:'Banane',d:'Ein Fan im gelben Bananen-Kostüm.'},
+ {id:'k7',t:1,l:'Mönch',d:'Eine Mönchskutte, oft mit Glatzen-Perücke.'},
+ {id:'k8',t:1,l:'Wikinger',d:'Wikinger mit Helm, Fell oder Bart.'},
+ {id:'k9',t:1,l:'Pirat',d:'Pirat mit Hut, Augenklappe oder Säbel.'},
+ {id:'k10',t:1,l:'Weih'+SH+'nachts'+SH+'baum',d:'Ein Fan als geschmückter Tannenbaum.'},
+ {id:'k11',t:1,l:'Ganz'+SH+'körper'+SH+'anzug',d:'Ein einfarbiger Anzug, der vom Kopf bis zu den Füßen alles bedeckt.'},
+ {id:'k12',t:1,l:'Gruppe im gleichen Kostüm',d:'Mehrere Fans tragen dasselbe Kostüm.'},
+ {id:'k13',t:1,l:'Lichter'+SH+'kette am Körper',d:'Jemand hat sich mit Lichterketten oder leuchtender Deko behängt.'},
+ {id:'k14',t:1,l:'Hawaii-Outfit',d:'Hawaiihemd, Blumenkette oder Baströckchen.'},
+ {id:'k15',t:1,l:'Bunte Perücke',d:'Eine knallbunte oder riesige Perücke.'},
+ {id:'k16',t:1,l:'Übergroße Brille',d:'Eine riesige oder verrückte Spaßbrille.'},
+ {id:'k17',t:1,l:'Fan als Darts-Profi',d:'Ein Fan hat sich als bekannter Darts-Spieler verkleidet.'},
+ {id:'k18',t:1,l:'Schnee'+SH+'mann',d:'Ein Fan im Schneemann-Kostüm.'},
+ {id:'k19',t:2,l:'Leb'+SH+'kuchen'+SH+'mann',d:'Ein Fan als Lebkuchenmann.'},
+ {id:'k20',t:2,l:'Selbst'+SH+'gebauter Pokal',d:'Ein Nachbau des WM-Pokals, als Kostüm oder in der Hand.'},
+ {id:'k21',t:2,l:'Dart'+SH+'scheiben-Kostüm',d:'Ein Fan trägt eine Dartscheibe als Kostüm.'},
+ {id:'k22',t:2,l:'Dartpfeil-Kostüm',d:'Ein Fan ist als riesiger Dartpfeil verkleidet.'},
+ {id:'k23',t:2,l:'Aufblasbarer Sumo-Ringer',d:'Ein aufblasbares Sumo-Kostüm.'},
+ {id:'k24',t:2,l:'Aufblasbarer Dino'+SH+'saurier',d:'Ein aufblasbarer Dinosaurier, meist ein T-Rex.'},
+ {id:'k25',t:2,l:'Aufblasbarer Reiter',d:'Das Kostüm, bei dem man auf einem aufblasbaren Tier zu reiten scheint.'},
+ {id:'k26',t:2,l:'Einhorn',d:'Ein Fan im Einhorn-Kostüm.'},
+ {id:'k27',t:2,l:'Hai',d:'Ein Fan im Hai-Kostüm.'},
+ {id:'k28',t:2,l:'Kuh',d:'Ein Fan im gefleckten Kuh-Kostüm.'},
+ {id:'k29',t:2,l:'Astronaut',d:'Ein Fan im Raumanzug.'},
+ {id:'k30',t:2,l:'Bau'+SH+'arbeiter',d:'Warnweste und Bauhelm.'},
+ {id:'k31',t:2,l:'Polizist',d:'Ein Fan in Polizei-Uniform.'},
+ {id:'k32',t:2,l:'Sträfling',d:'Ein gestreifter Sträflingsanzug.'},
+ {id:'k33',t:2,l:'Arzt oder Chirurg',d:'Kittel, OP-Haube oder Stethoskop.'},
+ {id:'k34',t:2,l:'Cowboy',d:'Cowboy mit Hut, Weste oder Spielzeug-Colt.'},
+ {id:'k35',t:2,l:'Römer in Toga',d:'Eine Toga, gern mit Lorbeerkranz.'},
+ {id:'k36',t:2,l:'Ritter',d:'Ein Ritter mit Rüstung oder Helm.'},
+ {id:'k37',t:2,l:'Zauberer',d:'Ein Zauberer mit Hut, Umhang oder Stab.'},
+ {id:'k38',t:2,l:'Engel',d:'Ein Fan mit Engelsflügeln oder Heiligenschein.'},
+ {id:'k39',t:2,l:'Gorilla',d:'Ein Fan im Gorilla-Kostüm.'},
+ {id:'k40',t:2,l:'Pinguin',d:'Ein Fan im Pinguin-Kostüm.'},
+ {id:'k41',t:2,l:'Hotdog',d:'Ein Fan als Hotdog im Brötchen.'},
+ {id:'k42',t:2,l:'Bierflasche oder Bierglas',d:'Ein Fan ist als Bier verkleidet.'},
+ {id:'k43',t:2,l:'Schotte im Kilt',d:'Ein Kilt, gern mit Mütze und Dudelsack-Attrappe.'},
+ {id:'k44',t:2,l:'Lederhosen oder Dirndl',d:'Bayerische Tracht im Ally Pally.'},
+ {id:'k45',t:2,l:'Geschenk'+SH+'paket',d:'Ein Fan als eingepacktes Geschenk mit Schleife.'},
+ {id:'k46',t:2,l:'Nonne',d:'Ein Fan im Nonnen-Kostüm.'},
+ {id:'k47',t:3,l:'Hummer',d:'Ein Fan im roten Hummer-Kostüm.'},
+ {id:'k48',t:3,l:'Feuer'+SH+'wehrmann',d:'Ein Fan in Feuerwehr-Uniform.'},
+ {id:'k49',t:3,l:'Matrose',d:'Ein Fan im Matrosen-Outfit.'},
+ {id:'k50',t:3,l:'Clown',d:'Ein Clown mit roter Nase oder bunter Perücke.'},
+ {id:'k51',t:3,l:'Teufel',d:'Ein Fan mit Hörnern und Dreizack.'},
+ {id:'k52',t:3,l:'Panda',d:'Ein Fan im Panda-Kostüm.'},
+ {id:'k53',t:3,l:'Frosch',d:'Ein Fan im grünen Frosch-Kostüm.'},
+ {id:'k54',t:3,l:'Biene',d:'Ein Fan im gelb-schwarzen Bienen-Kostüm.'},
+ {id:'k55',t:3,l:'Obst außer Banane',d:'Erdbeere, Ananas oder anderes Obst als Kostüm.'},
+ {id:'k56',t:3,l:'Gemüse-Kostüm',d:'Karotte, Erbse oder anderes Gemüse.'},
+ {id:'k57',t:3,l:'Pizza-Stück',d:'Ein Fan als Pizza.'},
+ {id:'k58',t:3,l:'Truthahn',d:'Ein Fan als Weihnachtstruthahn.'},
+ {id:'k59',t:3,l:'Wrestler',d:'Wrestling-Outfit mit Gürtel oder Maske.'},
+ {id:'k60',t:3,l:'Tennis- oder Golf-Look',d:'Ein Fan im Outfit einer anderen Sportart.'},
+ {id:'k61',t:3,l:'Jockey',d:'Ein Fan im Jockey-Dress.'},
+ {id:'k62',t:3,l:'Hexe',d:'Ein Fan mit Hexenhut oder Besen.'},
+ {id:'k63',t:3,l:'Mumie',d:'Ein Fan in Bandagen gewickelt.'},
+ {id:'k64',t:3,l:'Skelett',d:'Ein Fan im Skelett-Anzug.'},
+ {id:'k65',t:3,l:'Schlafanzug oder Bademantel',d:'Ein Fan ist im Schlafanzug oder Bademantel gekommen.'},
+ {id:'k66',t:3,l:'Tutu',d:'Ein Fan im Ballett-Röckchen.'},
+ {id:'k67',t:3,l:'Garten'+SH+'zwerg',d:'Ein Fan als Gartenzwerg mit Zipfelmütze.'},
+ {id:'k68',t:3,l:'Christ'+SH+'baum'+SH+'kugel',d:'Ein Fan als riesige Christbaumkugel.'}
+];
+const BC=Object.fromEntries(PC.map(p=>[p.id,p]));BC.free={id:'free',t:0,l:'Kostüm!',d:'Freifeld. Gilt immer als getroffen.'};
+const okRecC=x=>!!(x&&Array.isArray(x.cells)&&x.cells.length===25&&x.cells.every(id=>BC[id])&&x.marks&&typeof x.marks==='object');
+const coDays=()=>A.kd&&typeof A.kd==='object'?A.kd:{};
+const coPool={};
+const coTier=t=>coPool[A.salt+t]||(coPool[A.salt+t]=shuf(PC.filter(p=>p.t===t&&!p.off).map(p=>p.id),rng(hash(A.salt+'|copool|'+t))));
+const makeCo=(k,mix)=>{
+  const r=rng(hash(A.salt+'|co|'+k+'|'+mix)),di=Math.max(0,DAYS.findIndex(d=>d.k===k));
+  const pick=(t,n)=>{const L=coTier(t),o=(di*n+mix*(2*n+1))%L.length,out=[];for(let i=0;i<n;i++)out.push(L[(o+i)%L.length]);return out};
+  const ids=shuf([...pick(1,12),...pick(2,9),...pick(3,3)],r);ids.splice(12,0,'free');return ids};
+let csel=-1,exv='ad';
+const coI=()=>csel>=0&&csel<=cur?csel:cur;
+function recC(i){const k=DAYS[i==null?coI():i].k;let r=coDays()[k];if(!okRecC(r)){r={mix:0,cells:makeCo(k,0),marks:{}};if(!A.kd||typeof A.kd!=='object')A.kd={};A.kd[k]=r;sv(KA,A)}return r}
+const coBingos=r=>LN[5].filter(L=>L.every(i=>r.cells[i]==='free'||!!r.marks[r.cells[i]])).length;
+MODES.co={size:5,done:'Die ganze Kostüm-Karte ist voll.',
+  items:()=>{const r=recC();return r.cells.map(id=>itemFrom(BC[id],id==='free',id==='free'||!!r.marks[id],r.marks[id]))},
+  toggle:i=>{const r=recC(),id=r.cells[i];if(r.marks[id])delete r.marks[id];else r.marks[id]=Date.now();sv(KA,A)}};
+function coSeen(){const s={};for(const r of Object.values(coDays())){if(!okRecC(r))continue;for(const[id,ts]of Object.entries(r.marks)){if(!BC[id]||id==='free')continue;const x=s[id]||(s[id]={n:0,first:+ts});x.n++;if(+ts<x.first)x.first=+ts}}return s}
+const coActive=()=>PC.filter(p=>!p.off);
+function setEx(v,quiet){exv=v;$('ex-ad').hidden=v!=='ad';$('ex-co').hidden=v!=='co';$('ad-h').textContent=v==='co'?'Kostüm-Bingo':'Werbe-Bingo';for(const b of $('exseg').children){b.classList.toggle('sel',b.dataset.ex===v);b.setAttribute('aria-pressed',String(b.dataset.ex===v))}$('ad-hq').dataset.help=v==='co'?'co':'ad';if(!quiet&&tab==='ad')renderTab('ad')}
+$('exseg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){history.replaceState(null,'',b.dataset.ex==='co'?'#kostueme':'#werbung');setEx(b.dataset.ex)}});
+function renderCo(scroll){
+  if(csel<0||csel>cur)csel=cur;
+  const g=drawGrid('co'),d=DAYS[csel],tk=todayKey(),cd=coDays();
+  $('co-days').innerHTML=DAYS.map(x=>{const lock=x.i>cur,r=cd[x.k],ok=okRecC(r),bn=ok?coBingos(r):0,hn=ok?r.cells.filter(id=>id!=='free'&&r.marks[id]).length:0;
+    return `<button type="button" class="day${x.i===csel?' sel':''}${x.i===cur&&dstate==='play'?' now':''}" data-i="${x.i}" ${lock?'disabled':''} aria-label="${esc(lng(x.k)+(lock?', noch gesperrt':''))}">${esc(wd(x.k)+' '+dm(x.k))}<small>${hn?hn+'/24':esc(x.s)}</small>${bn?`<span class="bg">${bn}</span>`:''}</button>`}).join('');
+  if(scroll!==false){const c=$('co-days'),b=c.querySelector('.sel');if(b)c.scrollLeft=b.offsetLeft-c.clientWidth/2+b.clientWidth/2}
+  $('co-mix').hidden=csel!==cur;
+  $('co-note').innerHTML=csel!==cur?`<b>Nachtragen:</b> Kostüm-Karte von ${esc(lng(d.k))} (${esc(d.r)}). Tipp ein Feld an, um es nachträglich abzuhaken.`:dstate==='over'?'<b>Die WM ist vorbei.</b> Hier ist deine letzte Kostüm-Karte.':d.k===tk?`<b>Kostüm-Karte für heute,</b> ${esc(lng(d.k))} (${esc(d.r)}).`:`<b>Heute keine Übertragung.</b> Die Karte gilt für ${esc(lng(d.k))}.`;
+  $('co-bl').textContent=g.all?'Blackout!':csel!==cur?(g.w.length===1?'Bingo an dem Tag':'Bingos an dem Tag'):(g.w.length===1?'Bingo heute':'Bingos heute');
+  let tot=0;for(const r of Object.values(cd))if(okRecC(r))tot+=coBingos(r);
+  $('co-tot').textContent=tot;
+  const seen=coSeen(),all=coActive(),got=all.filter(p=>seen[p.id]).length;
+  $('co-ac').textContent=got+' von '+all.length;$('co-abar').style.width=Math.round(got/all.length*100)+'%';
+  $('co-alb').innerHTML=[[1,'Häufig'],[2,'Gelegentlich'],[3,'Selten']].map(([t,nm])=>{const ps=all.filter(p=>p.t===t),gt=ps.filter(p=>seen[p.id]).length;
+    return `<details class="pd"${gt?' open':''}><summary>${nm}<b class="${gt===ps.length?'full':''}">${gt}/${ps.length}</b></summary><div class="kg">${ps.map(p=>{const s=seen[p.id];return `<button type="button" class="kc t${p.t}${s?' got':''}" data-c="${p.id}" aria-label="${esc(plain(p.l)+(s?', gesehen':', noch nicht gesehen'))}"><span class="kn">${s?esc(p.l).replace(/\u00ad/g,'&shy;'):'?'}</span><small>${s?(s.n>1?s.n+'× gesehen':'1× gesehen'):'noch offen'}</small></button>`}).join('')}</div></details>`}).join('');
+  renderCoHist();
+}
+function renderCoHist(){
+  const el=$('co-hist'),tk=todayKey(),cd=coDays();
+  const rows=Object.keys(cd).filter(k=>okRecC(cd[k])).sort().reverse().map(k=>{const r=cd[k],h=r.cells.filter(id=>id!=='free'&&r.marks[id]).length;return{k,h,b:coBingos(r),i:DAYS.findIndex(d=>d.k===k)}}).filter(x=>x.h>0);
+  el.innerHTML=rows.length?rows.map(x=>{const d=DAYS[x.i];return `<li${x.i>=0?` data-i="${x.i}" role="button" tabindex="0" style="cursor:pointer"`:''}><time>${x.k===tk?'Heute':esc(fmtD(new Date(x.k+'T12:00:00').getTime()))}</time><b>${x.i>=0?'Spieltag '+(x.i+1)+(d&&d.r?' · '+esc(d.r):''):'Spieltag'}</b><span class="m">${x.h}/24${x.h===24?' · <span class="g">Blackout</span>':x.b?` · <span class="g">${x.b} ${x.b===1?'Bingo':'Bingos'}</span>`:''}</span></li>`}).join(''):'<li class="empty">Noch nichts abgehakt. Jeder Spieltag mit Haken landet hier.</li>';
+}
+$('co-days').addEventListener('click',e=>{const b=e.target.closest('.day');if(b&&!b.disabled){csel=+b.dataset.i;renderCo(false)}});
+$('co-hist').addEventListener('click',e=>{const li=e.target.closest('li[data-i]');if(!li)return;csel=+li.dataset.i;renderCo(true);window.scrollTo({top:0,behavior:'smooth'})});
+$('co-alb').addEventListener('click',e=>{const b=e.target.closest('.kc');if(!b)return;const p=BC[b.dataset.c],s=coSeen()[p.id];toast(s?`${plain(p.l)}: zuerst gesehen am ${fmtD(s.first)}, insgesamt ${s.n}×.`:'Dieses Kostüm hast du noch nicht gesehen. Halt die Augen offen!',true)});
+$('co-copy').addEventListener('click',e=>openShare('co',e.currentTarget));
+$('co-mix').addEventListener('click',()=>{
+  const r=recC(cur),n=r.cells.filter(id=>id!=='free'&&r.marks[id]).length;
+  ask('Kostüm-Karte neu mischen?',n?`Du hast schon ${n} ${n===1?'Feld':'Felder'} abgehakt. Die Haken auf dieser Karte gehen verloren.`:'Du bekommst andere Kostüme für heute.','Neu mischen',()=>{const k=DAYS[cur].k;r.mix=(r.mix||0)+1;r.cells=makeCo(k,r.mix);r.marks={};sv(KA,A);renderCo(false);toast('Neue Kostüm-Karte.',true)});
+});
 
 /* ---------- Lieblingsspieler ---------- */
 function drawFav(){
@@ -2152,7 +2324,7 @@ async function tokenOk(){
 }
 const KBK='darts-wm-vor-abgleich';
 const cnt=o=>o&&typeof o==='object'?Object.keys(o).length:0;
-const prog=d=>{if(!d)return 0;let n=0;try{n+=cnt(d.wm&&d.wm.marks);for(const r of Object.values((d.day&&d.day.days)||{}))n+=cnt(r&&r.marks);for(const r of Object.values((d.ad&&d.ad.days)||{}))n+=cnt(r&&r.marks);const x=d.match||{};n+=(x.past||[]).length+cnt(x.cur&&x.cur.marks)+cnt(x.alb)}catch(e){}return n};
+const prog=d=>{if(!d)return 0;let n=0;try{n+=cnt(d.wm&&d.wm.marks);for(const r of Object.values((d.day&&d.day.days)||{}))n+=cnt(r&&r.marks);for(const r of Object.values((d.ad&&d.ad.days)||{}))n+=cnt(r&&r.marks);for(const r of Object.values((d.ad&&d.ad.kd)||{}))n+=cnt(r&&r.marks);const x=d.match||{};n+=(x.past||[]).length+cnt(x.cur&&x.cur.marks)+cnt(x.alb)}catch(e){}return n};
 const progTxt=d=>{let h=0,m=0,a=0;try{h=cnt(d.wm&&d.wm.marks);for(const r of Object.values((d.day&&d.day.days)||{}))h+=cnt(r&&r.marks);m=((d.match&&d.match.past)||[]).length;a=cnt(d.match&&d.match.alb)}catch(e){}return h+' Haken, '+m+' Matches, '+a+' Spieler im Album'};
 const keepBackup=()=>{try{const cur=snap();if(prog(cur)>0)localStorage.setItem(KBK,JSON.stringify({t:Date.now(),d:cur}))}catch(e){}};
 const applyCloud=d=>{if(!okW(d.wm)||!okD(d.day)||!okX(d.match))return;keepBackup();W=d.wm;D=d.day;X=d.match;if(okA(d.ad))A=d.ad;if(!X.win||typeof X.win!=='object')X.win={};if(!X.alb||typeof X.alb!=='object')X.alb={};sv(KW,W);sv(KD,D);sv(KM,X);sv(KA,A);freshAll();drawAcc()};
@@ -2284,7 +2456,7 @@ const start=d=>{
   if(linkErr)toast('Der Anmelde-Link ist abgelaufen oder ungültig. Bitte einen neuen anfordern.',true);
   if(location.hash==='#impressum')setTimeout(()=>openImp(null),0);
 };
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&D){const old=cur;locate();if(cur!==old){sel=cur;asel=cur;if(tab==='day')renderD(true)}if(tab==='wm')renderW();if(tab==='match'||tab==='home'||tab==='ad')renderTab(tab,false)}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&D){const old=cur;locate();if(cur!==old){sel=cur;asel=cur;csel=cur;if(tab==='day')renderD(true)}if(tab==='wm')renderW();if(tab==='match'||tab==='home'||tab==='ad')renderTab(tab,false)}});
 window.claude?.hot?.snapshot?.(()=>({wm:W,day:D,match:X,ad:A,tab,set:ST}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
